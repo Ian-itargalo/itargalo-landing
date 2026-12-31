@@ -17,7 +17,8 @@ const imagen = new URL(`${base}/compartir.png`, Astro.site).href;
     <title>{SITIO.titulo}</title>
     <meta name="description" content={SITIO.descripcion} />
     <link rel="canonical" href={url} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#1a1714" />
     <meta property="og:type" content="website" />

@@ -1,13 +1,16 @@
 ---
+import { Image } from "astro:assets";
 import Boton from "./Boton.astro";
-import { SITIO } from "../config";
+import logo from "../assets/logo.png";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <header class="encabezado">
   <div class="contenedor fila">
-    <a href={`${base}/`} class="nombre" aria-label="itargalo, inicio">{SITIO.nombre}</a>
+    <a href={`${base}/`} class="nombre" aria-label="itargalo, inicio">
+      <Image src={logo} alt="" height={80} loading="eager" />
+    </a>
     <div class="accion"><Boton texto="Escribime" chico /></div>
   </div>
 </header>
@@ -29,12 +32,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     height: 100%;
   }
 
-  .nombre {
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: inherit;
-    text-decoration: none;
+  .nombre img {
+    width: auto;
+    height: 2.25rem;
   }
 
   /* El botón de arriba aparece cuando los botones grandes no se ven. */

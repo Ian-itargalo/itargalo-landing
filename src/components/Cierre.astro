@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Boton from "./Boton.astro";
+import logo from "../assets/logo.png";
 import { LUGARES_LIBRES, LUGARES_TOTALES, SITIO } from "../config";
 
 const hayOferta = LUGARES_LIBRES > 0;
@@ -41,7 +43,7 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
 
 <footer>
   <div class="contenedor pie">
-    <b>{SITIO.nombre}</b>
+    <Image src={logo} alt={SITIO.nombre} height={80} />
     <span>Buenos Aires, Argentina</span>
   </div>
 </footer>
@@ -119,17 +121,15 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
   .pie {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.25rem 2rem;
     font-size: 1rem;
   }
 
-  .pie b {
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--arena);
+  .pie img {
+    width: auto;
+    height: 1.75rem;
   }
 
   @media (min-width: 60rem) {

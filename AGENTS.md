@@ -31,10 +31,10 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Sin testimonios, cifras ni precios inventados.
 - Cámaras, sensores y domótica no se mencionan: no son un servicio disponible.
 - La oferta de los tres primeros negocios se maneja con `LUGARES_LIBRES` en `src/config.ts`. En 0, el cierre cambia solo a la versión sin oferta.
-- Colores y tipografía: los mismos de los videos de Ian (paleta Arena, Montserrat), como variables en `src/styles/global.css`. El terracota va solo en los botones y en la barra del título, que se usa una vez.
+- Colores y tipografía: los mismos de los videos de Ian (paleta Arena, Montserrat), como variables en `src/styles/global.css`. El terracota va solo en los botones, en la barra del título (que se usa una vez) y en el ojo del logo.
 - Animaciones: la página tiene que entenderse completa sin JavaScript y con movimiento reducido.
 - El número de WhatsApp y los textos del sitio para buscadores: `src/config.ts`.
-- El logo es provisorio: "itargalo" en minúscula, en Montserrat. Cuando haya logo definitivo, rehacer también `public/compartir.png` y `public/favicon.svg`.
+- Logo: `src/assets/logo.png` (logotipo con el ojo, fondo transparente, solo para fondos oscuros). El isotipo va en `public/favicon.png` y `public/apple-touch-icon.png`. No redibujarlo ni escribir "itargalo" con otra fuente como logo.
 - El sitio vive en una subcarpeta (`base` en `astro.config.mjs`): los enlaces internos y los archivos de `public/` se arman con `import.meta.env.BASE_URL`.
 
 ## Forma de trabajar
