@@ -1,0 +1,81 @@
+---
+// Página de error: aparece cuando alguien entra por un enlace viejo o mal escrito.
+import Layout from "../layouts/Layout.astro";
+import Encabezado from "../components/Encabezado.astro";
+import Boton from "../components/Boton.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout titulo="Esa página no existe | itargalo" sinIndexar>
+  <Encabezado />
+  <main id="contenido" class="perdida">
+    <div class="contenedor">
+      <p class="codigo" aria-hidden="true">404</p>
+      <h1>Esa página no existe</h1>
+      <p>Puede que el enlace sea viejo o que le falte una letra. Lo que buscás está en la página principal.</p>
+      <div class="salidas">
+        <a class="volver" href={`${base}/`}>Ir a la página principal</a>
+        <Boton />
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .perdida {
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--alto-encabezado));
+    padding-block: 4rem;
+    color: var(--arena);
+    background: var(--carbon);
+  }
+
+  .codigo {
+    font-size: clamp(4.5rem, 22vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--carbon-medio);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1 {
+    margin-block: 0.5rem 1.25rem;
+    font-size: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    max-width: 34rem;
+    color: var(--arena-apagado);
+  }
+
+  .salidas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid var(--linea-oscura);
+    border-radius: var(--radio-boton);
+    font-weight: 700;
+    color: var(--arena);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .volver:hover {
+    border-color: var(--arena);
+    color: var(--arena-claro);
+  }
+</style>

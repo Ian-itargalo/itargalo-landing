@@ -7,6 +7,12 @@ import { SITIO } from "../config";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const url = new URL(`${base}/`, Astro.site).href;
 const imagen = new URL(`${base}/compartir.png`, Astro.site).href;
+
+interface Props {
+  titulo?: string;
+  sinIndexar?: boolean;
+}
+const { titulo = SITIO.titulo, sinIndexar = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -14,13 +20,15 @@ const imagen = new URL(`${base}/compartir.png`, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{SITIO.titulo}</title>
+    <title>{titulo}</title>
+    {sinIndexar && <meta name="robots" content="noindex" />}
     <meta name="description" content={SITIO.descripcion} />
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#1a1714" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content={SITIO.nombre} />
@@ -42,7 +50,7 @@ const imagen = new URL(`${base}/compartir.png`, Astro.site).href;
   <body>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
     <slot />
-    <script is:inline>
+    <script>
       // Entradas al bajar: cada parte marcada con data-ver aparece cuando llega a la pantalla.
       // "con-entradas" se pone recién acá: si este código no corre, nada queda escondido.
       (() => {

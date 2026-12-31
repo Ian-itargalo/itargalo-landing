@@ -6,4 +6,25 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://ian-itargalo.github.io',
   base: '/itargalo-landing',
+  // Política de seguridad de contenido: el navegador solo corre los scripts y estilos que armó este build
+  // (Astro pone la huella de cada uno) y no carga nada de otros sitios. GitHub Pages no deja mandar cabeceras,
+  // así que va como <meta> en cada página.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'none'",
+      ],
+      // Los atributos style del HTML (--orden, --i) son del propio build: se permiten aparte,
+      // sin aflojar la regla de las hojas de estilo.
+      styleDirective: {
+        resources: ["'self'", { resource: "'unsafe-inline'", kind: "attribute" }],
+      },
+    },
+  },
 });

@@ -5,7 +5,9 @@ import logo from "../assets/logo.png";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-// Los enlaces apuntan al título de cada sección.
+// Los enlaces apuntan al título de cada sección. Fuera de la página principal (la de error), llevan primero a ella.
+const enInicio = Astro.url.pathname.replace(/\/$/, "") === base;
+const hacia = (ancla: string) => (enInicio ? ancla : `${base}/${ancla}`);
 const enlaces = [
   { texto: "Qué automatizo", destino: "#tareas" },
   { texto: "Cómo trabajo", destino: "#proceso" },
@@ -22,7 +24,7 @@ const enlaces = [
 
     <nav class="menu-ancho" aria-label="Secciones">
       <ul>
-        {enlaces.map(({ texto, destino }) => <li><a href={destino}>{texto}</a></li>)}
+        {enlaces.map(({ texto, destino }) => <li><a href={hacia(destino)}>{texto}</a></li>)}
       </ul>
     </nav>
 
@@ -40,7 +42,7 @@ const enlaces = [
         </summary>
         <nav aria-label="Secciones">
           <ul>
-            {enlaces.map(({ texto, destino }, i) => <li style={`--i:${i}`}><a href={destino}>{texto}</a></li>)}
+            {enlaces.map(({ texto, destino }, i) => <li style={`--i:${i}`}><a href={hacia(destino)}>{texto}</a></li>)}
           </ul>
         </nav>
       </details>
