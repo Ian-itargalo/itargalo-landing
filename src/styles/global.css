@@ -90,6 +90,7 @@ h2 {
   line-height: 1.12;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  scroll-margin-top: 1.5rem; /* aire al llegar desde el menú */
 }
 
 h3 {

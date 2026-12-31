@@ -46,17 +46,17 @@ const rubros = [
     anotado: "El pedido queda anotado.",
   },
   {
-    nombre: "Taller",
+    nombre: "Estética",
     mensajes: [
-      "Hola, ¿cuánto sale cambiar las pastillas de freno?",
-      "Hola, Seba. Depende del modelo. ¿Qué auto tenés y de qué año?",
-      "Un Gol 2015",
-      "Gracias. Mañana a primera hora te paso el presupuesto.",
+      "Hola, ¿tenés turno mañana para color?",
+      "Hola, Juli. Sí, a las 17:30 o a las 19:30. ¿Cuál te sirve?",
+      "17:30",
+      "Listo, te espero mañana a las 17:30.",
     ],
-    planilla: "Presupuestos",
-    filas: [["Service", "Laura"], ["Frenos", "Seba"], ["Batería", "Omar"], ["Embrague", "Rita"]],
-    resumen: "Anoche entró 1 consulta nueva. No quedó nadie sin respuesta.",
-    anotado: "La consulta queda anotada.",
+    planilla: "Turnos",
+    filas: [["16:00", "Sol · corte"], ["17:30", "Juli · color"], ["18:30", "Ema · uñas"], ["19:30", "Libre"]],
+    resumen: "Anoche entró 1 turno nuevo. No quedó nadie sin respuesta.",
+    anotado: "El turno queda anotado.",
   },
 ];
 const inicial = rubros[0];
@@ -409,10 +409,16 @@ const pasos = [
       padding: 2rem;
     }
 
-    /* En la computadora los cuatro rubros van en una sola fila, para no sacarle alto a la escena. */
+    /* En la computadora los cuatro rubros van en una sola fila, para no sacarle alto a la escena.
+       Entre 960 y 1024 px de ancho no entran, y ahí se permite la segunda fila. */
     .rubros div {
-      flex-wrap: nowrap;
       gap: 0.375rem;
+    }
+
+    @media (min-width: 64rem) {
+      .rubros div {
+        flex-wrap: nowrap;
+      }
     }
 
     .rubros button {

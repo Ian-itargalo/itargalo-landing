@@ -4,6 +4,14 @@ import Boton from "./Boton.astro";
 import logo from "../assets/logo.png";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+// Los enlaces apuntan al título de cada sección.
+const enlaces = [
+  { texto: "Qué automatizo", destino: "#tareas" },
+  { texto: "Cómo trabajo", destino: "#proceso" },
+  { texto: "Quién soy", destino: "#historia" },
+  { texto: "Dudas", destino: "#dudas" },
+];
 ---
 
 <header class="encabezado">
@@ -11,7 +19,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <a href={`${base}/`} class="nombre" aria-label="itargalo, inicio">
       <Image src={logo} alt="" height={80} loading="eager" />
     </a>
-    <div class="accion"><Boton texto="Escribime" chico /></div>
+
+    <nav class="menu-ancho" aria-label="Secciones">
+      <ul>
+        {enlaces.map(({ texto, destino }) => <li><a href={destino}>{texto}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="derecha">
+      <div class="accion"><Boton texto="Escribime" chico /></div>
+
+      <details class="menu-angosto">
+        <summary aria-label="Menú">
+          <svg class="abrir" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="cerrar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </summary>
+        <nav aria-label="Secciones">
+          <ul>
+            {enlaces.map(({ texto, destino }) => <li><a href={destino}>{texto}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -29,12 +62,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
     height: 100%;
+  }
+
+  .nombre {
+    flex-shrink: 0;
   }
 
   .nombre img {
     width: auto;
     height: 2.25rem;
+  }
+
+  .derecha {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   /* El botón de arriba aparece cuando los botones grandes no se ven. */
@@ -46,6 +90,104 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     visibility: hidden;
     opacity: 0;
     transform: translateY(-8px);
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--arena-apagado);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a:hover {
+    color: var(--arena-claro);
+  }
+
+  /* Computadora: los enlaces a la vista. */
+  .menu-ancho {
+    display: none;
+  }
+
+  .menu-ancho ul {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .menu-ancho a {
+    display: block;
+    padding-block: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Celular: un botón que los despliega debajo del encabezado. */
+  summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--linea-oscura);
+    border-radius: var(--radio-boton);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cerrar,
+  [open] .abrir {
+    display: none;
+  }
+
+  [open] .cerrar {
+    display: block;
+  }
+
+  .menu-angosto nav {
+    position: absolute;
+    top: var(--alto-encabezado);
+    right: 0;
+    left: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    border-top: 1px solid var(--linea-oscura);
+    background: var(--carbon);
+    box-shadow: 0 1.5rem 2rem rgb(0 0 0 / 0.35);
+  }
+
+  .menu-angosto li + li {
+    border-top: 1px solid var(--linea-oscura);
+  }
+
+  .menu-angosto a {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+    color: var(--arena);
+  }
+
+  /* En pantallas muy angostas, el botón de arriba va sin el dibujo para que entre todo. */
+  @media (max-width: 23.99rem) {
+    .accion :global(svg) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 21.99rem) {
+    .nombre img {
+      height: 1.625rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .menu-ancho {
+      display: block;
+    }
+
+    .menu-angosto {
+      display: none;
+    }
   }
 </style>
 
@@ -60,4 +202,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     accion?.classList.toggle("oculta", visibles.size > 0);
   });
   document.querySelectorAll("#boton-portada, #boton-cierre").forEach((boton) => observador.observe(boton));
+
+  // El menú del celular se cierra al elegir una sección, al tocar afuera o con Escape.
+  const menu = document.querySelector<HTMLDetailsElement>(".menu-angosto");
+  if (menu) {
+    menu.querySelectorAll("a").forEach((enlace) => enlace.addEventListener("click", () => (menu.open = false)));
+    document.addEventListener("click", (evento) => {
+      if (menu.open && !menu.contains(evento.target as Node)) menu.open = false;
+    });
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
 </script>
