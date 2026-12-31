@@ -1,0 +1,115 @@
+---
+const dudas = [
+  {
+    duda: "¿Y si le contesta cualquier cosa a un cliente?",
+    respuesta:
+      "Es lo primero que probamos. Antes de activarla le hacemos las preguntas difíciles, con casos tuyos. Lo que no sabe te lo pasa a vos.",
+  },
+  {
+    duda: "Mis clientes quieren hablar con una persona.",
+    respuesta:
+      "Van a poder. Se contesta solo lo que se repite: precio, horario, dirección. Si alguien necesita hablar, la charla te llega a vos.",
+  },
+  {
+    duda: "Esto debe ser caro para un negocio chico.",
+    respuesta:
+      "A veces no conviene. Si la tarea te lleva diez minutos por semana, te digo que la sigas haciendo a mano. Si conviene, sabés cuánto sale antes de empezar.",
+  },
+  {
+    duda: "¿Y si después desaparecés?",
+    respuesta:
+      "Te dejo escrito cómo funciona todo, para que no dependas de mí. Si querés que lo mantenga yo, lo acordamos aparte.",
+  },
+];
+---
+
+<section class="seccion dudas" aria-labelledby="dudas">
+  <div class="contenedor">
+    <h2 id="dudas">Lo que yo preguntaría antes de contratarme</h2>
+    <div class="lista">
+      {
+        dudas.map(({ duda, respuesta }, indice) => (
+          <details open={indice === 0}>
+            <summary>
+              <h3>{duda}</h3>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M10 3v14M3 10h14" />
+              </svg>
+            </summary>
+            <p>{respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .dudas {
+    padding-top: 0;
+  }
+
+  h2 {
+    max-width: 17ch;
+    margin-bottom: 2rem;
+  }
+
+  details {
+    border-top: 1px solid var(--linea-clara);
+    interpolate-size: allow-keywords;
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--linea-clara);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary svg {
+    flex-shrink: 0;
+  }
+
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  details p {
+    padding-bottom: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary svg {
+      transition: transform 0.25s var(--salida);
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.3s var(--salida), content-visibility 0.3s allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .contenedor {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+    }
+  }
+</style>

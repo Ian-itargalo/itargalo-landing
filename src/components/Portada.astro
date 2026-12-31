@@ -1,22 +1,466 @@
 ---
-import BotonWhatsApp from "./BotonWhatsApp.astro";
-import { SITIO } from "../config";
+// Portada y demostración. En la computadora, los textos bajan a la izquierda y la escena queda fija
+// a la derecha. En el celular, la escena queda fija arriba y los textos pasan por debajo.
+import Boton from "./Boton.astro";
+
+const pasos = [
+  { titulo: "Te escriben a la noche y la respuesta sale sola.", texto: "Con tus horarios y tus precios. Si hace falta una persona, te lo pasa a vos." },
+  { titulo: "El turno queda anotado.", texto: "Nadie lo copia del chat a la planilla." },
+  { titulo: "Abrís y ya está hecho.", texto: "Te llega un resumen de lo que pasó mientras no estabas." },
+];
 ---
 
-<section class="concreto px-5 pt-16 pb-20 sm:pt-28 sm:pb-32" aria-labelledby="portada-titulo">
-  <div class="mx-auto max-w-5xl">
-    <p class="etiqueta mb-6">Tecnología para negocios</p>
-    <h1 id="portada-titulo" class="titulo max-w-4xl text-4xl sm:text-6xl">
-      Tu negocio, más seguro y con menos <span class="font-medium text-realce">tareas manuales</span>.
-    </h1>
-    <span class="horizonte my-8 sm:my-10"></span>
-    <p class="max-w-2xl text-xl text-tenue sm:text-2xl">
-      Conecto tu WhatsApp, tus planillas y tus sistemas para que las cosas pasen solas y te enteres a tiempo de lo que
-      importa.
-    </p>
-    <div class="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-      <BotonWhatsApp />
-      <p class="etiqueta">{SITIO.eslogan}</p>
+<section class="portada" aria-labelledby="titulo">
+  <div class="contenedor grilla">
+    <div class="inicio">
+      <h1 id="titulo">Dejá de hacer a mano lo que se puede hacer <span class="destacada">solo</span></h1>
+      <p class="bajada">
+        Automatizo las tareas que se repiten en tu negocio o en tu consultorio: contestar consultas por WhatsApp,
+        recordar turnos y seguir presupuestos. Me contás cuál te saca más tiempo y la dejo funcionando.
+      </p>
+      <Boton id="boton-portada" />
+      <p class="nota">Te contesto yo, Ian.</p>
     </div>
+
+    <div class="fija">
+      <div class="escena" role="img" aria-label="Ejemplo: a las 23:07 entra una consulta por un turno, se responde sola, el turno queda anotado en la planilla y a las 8:00 llega un resumen.">
+        <div class="tapa" aria-hidden="true">
+          <p class="reloj"><span class="hora noche">23:07</span><span class="hora manana">08:00</span></p>
+          <p class="etiqueta">Ejemplo</p>
+        </div>
+
+        <div class="cuerpo" aria-hidden="true">
+          <div class="chat">
+            <p class="globo entra-msj m1">Hola, ¿tenés turno para mañana?</p>
+            <p class="globo sale-msj m2">
+              <span class="puntos"><i></i><i></i><i></i></span>
+              <span class="dicho">Hola, Caro. Sí, a las 10:30 o a las 16:00. ¿Cuál te sirve?</span>
+            </p>
+            <p class="globo entra-msj m3">10:30</p>
+            <p class="globo sale-msj m4">Listo, te espero mañana a las 10:30.</p>
+          </div>
+
+          <div class="planilla">
+            <p class="planilla-titulo">Turnos <span class="dias"><span class="dia-manana">de mañana</span><span class="dia-hoy">de hoy</span></span></p>
+            <ul>
+              <li><b>09:00</b><span>Marta</span></li>
+              <li class="nuevo"><b>10:30</b><span class="ficha">Caro</span></li>
+              <li><b>12:00</b><span>Luis</span></li>
+              <li class="libre"><b>16:00</b><span>Libre</span></li>
+            </ul>
+          </div>
+
+          <p class="cerrado">Local cerrado. Abre a las 8:00.</p>
+
+          <div class="aviso">
+            <p class="aviso-titulo">Buen día</p>
+            <p>Anoche entró 1 turno nuevo. No quedó nadie sin respuesta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="pasos">
+      {
+        pasos.map((paso) => (
+          <li class="paso">
+            <h2>{paso.titulo}</h2>
+            <p>{paso.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
+
+<style>
+  .portada {
+    color: var(--arena);
+    background: var(--carbon);
+  }
+
+  .inicio {
+    padding-block: 1.75rem 3rem;
+  }
+
+  .bajada {
+    max-width: 34rem;
+    margin-block: 1.25rem 1.75rem;
+  }
+
+  .nota {
+    margin-top: 0.875rem;
+    color: var(--arena-apagado);
+  }
+
+  /* ---------- La escena ---------- */
+  .escena {
+    overflow: hidden;
+    padding: 1.25rem;
+    border-radius: var(--radio-tarjeta);
+    background: var(--carbon-alto);
+  }
+
+  .tapa {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .reloj {
+    display: grid;
+    overflow: hidden;
+    font-size: clamp(3rem, 15vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hora {
+    grid-area: 1 / 1;
+  }
+
+  .manana {
+    display: none;
+  }
+
+  .etiqueta {
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--linea-oscura);
+    border-radius: 99px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--arena-apagado);
+  }
+
+  .cuerpo {
+    display: grid;
+    gap: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .chat {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .globo {
+    position: relative;
+    width: fit-content;
+    max-width: 84%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 16px;
+  }
+
+  .entra-msj {
+    border-bottom-left-radius: 4px;
+    background: #3a342d;
+    transform-origin: left bottom;
+  }
+
+  .sale-msj {
+    justify-self: end;
+    border-bottom-right-radius: 4px;
+    font-weight: 500;
+    color: var(--carbon);
+    background: var(--arena);
+    transform-origin: right bottom;
+  }
+
+  .puntos {
+    display: none;
+  }
+
+  .planilla {
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--carbon);
+    background: var(--arena-claro);
+  }
+
+  .planilla-titulo {
+    margin-bottom: 0.375rem;
+    font-weight: 700;
+  }
+
+  .dias {
+    display: inline-grid;
+  }
+
+  .dias span {
+    grid-area: 1 / 1;
+  }
+
+  .dia-hoy,
+  .cerrado {
+    display: none;
+  }
+
+  .planilla li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: center;
+    min-height: 2.75rem;
+    border-top: 1px solid var(--linea-clara);
+  }
+
+  .planilla b {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .libre span {
+    color: var(--gris-calido);
+  }
+
+  .ficha {
+    width: fit-content;
+    padding: 0.25rem 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    background: var(--dorado);
+  }
+
+  .aviso {
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--arena);
+    background: var(--carbon);
+  }
+
+  .aviso-titulo {
+    font-weight: 700;
+  }
+
+  .pasos {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3rem;
+  }
+
+  .paso h2 {
+    max-width: 17ch;
+  }
+
+  .paso p {
+    max-width: 26rem;
+    margin-top: 0.5rem;
+    color: var(--arena-apagado);
+  }
+
+  @media (min-width: 60rem) {
+    .grilla {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      column-gap: 5rem;
+    }
+
+    .inicio {
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      min-height: calc(100svh - var(--alto-encabezado));
+    }
+
+    .fija {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .escena {
+      padding: 2rem;
+    }
+
+    .cuerpo {
+      font-size: 1.1875rem;
+    }
+  }
+
+  /* ---------- Con movimiento ---------- */
+  :global(.anima) .portada {
+    transition: background-color 0.7s, color 0.7s;
+  }
+
+  :global(.anima) .fija {
+    position: sticky;
+    z-index: 10;
+    top: var(--alto-encabezado);
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 1.25rem;
+    background: var(--carbon);
+    transition: background-color 0.7s;
+  }
+
+  :global(.anima) .escena {
+    height: clamp(20.5rem, 52svh, 26rem);
+    transition: background-color 0.7s, color 0.7s;
+  }
+
+  :global(.anima) .cuerpo {
+    position: relative;
+    gap: 0;
+  }
+
+  :global(.anima) .chat,
+  :global(.anima) .planilla,
+  :global(.anima) .aviso {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  :global(.anima) .manana,
+  :global(.anima) .dia-hoy {
+    display: block;
+  }
+
+  :global(.anima) .cerrado {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    color: var(--arena-apagado);
+  }
+
+  :global(.anima) .tapa + .cuerpo {
+    height: calc(100% - 1rem - clamp(3rem, 15vw, 5.5rem));
+  }
+
+  /* Estado inicial hasta que carga la animación: solo el primer mensaje. */
+  :global(.anima) :is(.manana, .dia-hoy, .m2, .m3, .m4, .planilla, .aviso) {
+    visibility: hidden;
+  }
+
+  :global(.anima) .puntos {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .puntos i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--gris-calido);
+  }
+
+  :global(.anima) .pasos {
+    display: block;
+    padding-block: 0;
+  }
+
+  :global(.anima) .paso {
+    min-height: 58svh;
+    padding-top: 1.25rem;
+  }
+
+  :global(.anima) .paso p {
+    transition: color 0.7s;
+  }
+
+  :global(.anima) .portada:global(.amanece) {
+    color: var(--carbon);
+    background: var(--arena-claro);
+  }
+
+  :global(.anima) .amanece .fija {
+    background: var(--arena-claro);
+  }
+
+  :global(.anima) .amanece .escena {
+    background: var(--arena);
+  }
+
+  :global(.anima) .amanece .paso p,
+  :global(.anima) .amanece .etiqueta {
+    color: var(--gris-calido);
+  }
+
+  :global(.anima) .amanece .etiqueta {
+    border-color: var(--arena-apagado);
+  }
+
+  /* Celulares de pantalla baja: la escena entera entra igual. */
+  @media (max-width: 59.99rem) and (max-height: 46rem) {
+    :global(.anima) .escena {
+      height: 21rem;
+      padding: 1rem;
+    }
+
+    :global(.anima) .tapa {
+      margin-bottom: 0.75rem;
+    }
+
+    :global(.anima) .reloj {
+      font-size: 2.25rem;
+    }
+
+    :global(.anima) .tapa + .cuerpo {
+      height: calc(100% - 3rem);
+      font-size: 0.9375rem;
+    }
+
+    :global(.anima) .chat {
+      gap: 0.375rem;
+    }
+
+    :global(.anima) .globo {
+      max-width: 90%;
+      padding: 0.4375rem 0.75rem;
+    }
+
+    :global(.anima) .planilla,
+    :global(.anima) .aviso {
+      padding: 0.75rem;
+    }
+
+    :global(.anima) .planilla li {
+      min-height: 2.25rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    :global(.anima) .fija {
+      display: grid;
+      align-content: center;
+      align-self: start;
+      height: calc(100svh - var(--alto-encabezado));
+      margin: 0;
+      padding: 0;
+      background: none;
+    }
+
+    :global(.anima) .amanece .fija {
+      background: none;
+    }
+
+    :global(.anima) .escena {
+      height: min(32rem, 76svh);
+    }
+
+    :global(.anima) .paso {
+      display: grid;
+      align-content: center;
+      min-height: 80svh;
+      padding-top: 0;
+    }
+
+    :global(.anima) .paso:last-child {
+      min-height: calc(100svh - var(--alto-encabezado));
+    }
+  }
+</style>
+
+<script>
+  // GSAP se carga aparte, después de la página, para no demorar el texto ni el botón.
+  if (document.documentElement.classList.contains("anima")) {
+    const empezar = () => import("../scripts/demostracion").then(({ iniciar }) => iniciar());
+    if (document.readyState === "complete") empezar();
+    else addEventListener("load", empezar, { once: true });
+  }
+</script>

@@ -1,6 +1,6 @@
 ## Proyecto
-Landing de Itargalo, empresa de integración tecnológica para negocios (automatización primero; seguridad con cámaras y sensores como "Próximamente").
-Stack: Astro 7 (sitio estático), Tailwind CSS 4, TypeScript. Fuente Jost servida desde el propio sitio.
+Landing de itargalo: automatización de tareas y procesos para negocios y profesionales. Única acción buscada: que escriban por WhatsApp.
+Stack: Astro 7 (sitio estático), CSS propio sin framework, TypeScript y GSAP (solo para la demostración de la portada). Fuente Montserrat servida desde el propio sitio.
 Se publica en GitHub Pages con el workflow `.github/workflows/deploy.yml`, que corre con cada push a `main`: https://iangalog.github.io/itargalo-landing/
 
 ## Comandos
@@ -29,10 +29,12 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Posicionamiento y palabras prohibidas: `.agents/product-marketing.md`.
 - Nunca usar "monitoreo", "central" ni "respuesta ante eventos" (Ley 12.297 de la Provincia de Buenos Aires). Nunca "agencia".
 - Sin testimonios, cifras ni precios inventados.
-- Lo marcado "Próximamente" no se presenta como servicio disponible.
-- Colores y tipografía: variables en `src/styles/global.css`. El acento va solo en el botón y en el ojo del logo; los resaltados de texto usan `realce`.
+- Cámaras, sensores y domótica no se mencionan: no son un servicio disponible.
+- La oferta de los tres primeros negocios se maneja con `LUGARES_LIBRES` en `src/config.ts`. En 0, el cierre cambia solo a la versión sin oferta.
+- Colores y tipografía: los mismos de los videos de Ian (paleta Arena, Montserrat), como variables en `src/styles/global.css`. El terracota va solo en los botones y en la barra del título, que se usa una vez.
+- Animaciones: la página tiene que entenderse completa sin JavaScript y con movimiento reducido.
 - El número de WhatsApp y los textos del sitio para buscadores: `src/config.ts`.
-- Pendiente: imagen para compartir (`og:image`), cuando Ian tenga el isotipo y el logotipo.
+- El logo es provisorio: "itargalo" en minúscula, en Montserrat. Cuando haya logo definitivo, rehacer también `public/compartir.png` y `public/favicon.svg`.
 - El sitio vive en una subcarpeta (`base` en `astro.config.mjs`): los enlaces internos y los archivos de `public/` se arman con `import.meta.env.BASE_URL`.
 
 ## Forma de trabajar

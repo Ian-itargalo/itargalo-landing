@@ -1,141 +1,175 @@
-@import "tailwindcss";
-
 /*
-  Kit de marca de Itargalo.
-  Las tres paletas salen de las notas de paletas guardadas en Obsidian (30_Knowledge/Contenido).
-  Regla de uso: dos colores base hacen casi todo el trabajo (fondo y texto) y el acento
-  queda reservado para el botón y el ojo del logo. Los resaltados de texto usan "realce".
-  Tema por defecto: "noche". Para cambiarlo en toda la página: <html data-tema="teal"> o "bosque".
+  Identidad de los videos de Ian (paleta Arena, Montserrat).
+  El terracota va solo en los botones y en la barra del título principal.
 */
-:root,
-[data-tema="noche"] {
-  /* Azul marino con acento naranja: #0B132B #1C2541 #3A506B #5BC0DE #F4D6B0 #D97706 */
-  --fondo: #0b132b;
-  --superficie: #1c2541;
-  --texto: #f4d6b0;
-  --tenue: #a9b7c9;
-  --realce: #5bc0de;
-  --acento: #d97706;
-  --sobre-acento: #0b132b;
-  --linea: #3a506b;
+:root {
+  --arena: #e8dcc4;
+  --terracota: #c26a2e;
+  --carbon: #1a1714;
+  --arena-claro: #f3ebdd;
+  --dorado: #e3b778;
+  --salvia: #8f9a5e;
+  --arena-apagado: #b8ac94;
+
+  --terracota-hover: #d9773a;
+  --terracota-oscuro: #9a4f1d;
+  --gris-calido: #6b645c;
+  --carbon-alto: #272320; /* superficies sobre carbón */
+  --linea-oscura: #453e36;
+  --linea-clara: #d3c5a9;
+
+  --fuente: "Montserrat Variable", system-ui, sans-serif;
+  --radio-boton: 12px;
+  --radio-tarjeta: 16px;
+  --alto-encabezado: 4rem;
+  --salida: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-tema="teal"] {
-  /* Teal con acento terracota: #0A0F14 #0F3D3E #2E6F73 #7FB3B8 #EADCC8 #C6601F */
-  --fondo: #0a0f14;
-  --superficie: #0f3d3e;
-  --texto: #eadcc8;
-  --tenue: #b4ced1;
-  --realce: #7fb3b8;
-  --acento: #c6601f;
-  --sobre-acento: #0a0f14;
-  --linea: #2e6f73;
-}
-
-[data-tema="bosque"] {
-  /* Verde salvia con acento dorado: #0B0F0D #1F2A1F #3E5A3F #8CA98C #D9C7A3 #B08D57 */
-  --fondo: #0b0f0d;
-  --superficie: #1f2a1f;
-  --texto: #d9c7a3;
-  --tenue: #a9b5a6;
-  --realce: #8ca98c;
-  --acento: #b08d57;
-  --sobre-acento: #0b0f0d;
-  --linea: #3e5a3f;
-}
-
-@theme inline {
-  --color-fondo: var(--fondo);
-  --color-superficie: var(--superficie);
-  --color-texto: var(--texto);
-  --color-tenue: var(--tenue);
-  --color-realce: var(--realce);
-  --color-acento: var(--acento);
-  --color-sobre-acento: var(--sobre-acento);
-  --color-linea: var(--linea);
-  --font-sans: "Jost Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--alto-encabezado);
+  background: var(--carbon);
 }
 
 body {
-  background-color: var(--fondo);
-  color: var(--texto);
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
+  font-family: var(--fuente);
+  font-size: 1.0625rem;
+  font-weight: 400;
   line-height: 1.6;
+  color: var(--carbon);
+  background: var(--arena-claro);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Títulos: Jost liviana, en mayúsculas espaciadas, como en el resto de la marca de Ian. */
-.titulo {
-  font-weight: 300;
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.seccion {
+  padding-block: 4rem;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 9.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.7vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-/* En la capa de componentes para que una utilidad (ej. text-acento) le pueda cambiar el color. */
-@layer components {
-  .etiqueta {
-    font-size: 0.8125rem;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--tenue);
-  }
+h3 {
+  font-size: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-/* Línea de horizonte que se dibuja desde la izquierda debajo de cada título. */
-.horizonte {
-  display: block;
-  height: 1px;
-  width: 100%;
-  background-color: var(--linea);
-  transform-origin: left;
-  animation: dibujar 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-@keyframes dibujar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Concreto oscuro: luz cenital tenue arriba y grano sutil. */
-.concreto {
-  position: relative;
-  isolation: isolate;
-}
-
-.concreto::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60rem 28rem at 50% 0%, color-mix(in srgb, var(--texto) 9%, transparent), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+/* La barra de las portadas de los videos: una sola vez en toda la página. */
+.destacada {
+  display: inline-block;
+  padding: 0 0.16em;
+  border-radius: 0.16em;
+  font-weight: 900;
+  color: var(--carbon);
+  background: var(--terracota);
 }
 
 :focus-visible {
-  outline: 2px solid var(--acento);
+  outline: 3px solid var(--terracota-hover);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: fixed;
+  z-index: 50;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--carbon);
+  background: var(--dorado);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+@media (min-width: 60rem) {
+  body {
+    font-size: 1.125rem;
   }
-  .horizonte {
-    animation: none;
+
+  .contenedor {
+    padding-inline: 2rem;
+  }
+
+  .seccion {
+    padding-block: 8rem;
+  }
+}
+
+/* Entradas suaves al bajar. Donde el navegador no las conoce, todo se ve quieto y completo. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .entra {
+      animation: entrar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
   }
 }

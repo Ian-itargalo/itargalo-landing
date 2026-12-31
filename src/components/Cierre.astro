@@ -1,14 +1,140 @@
 ---
-import BotonWhatsApp from "./BotonWhatsApp.astro";
+import Boton from "./Boton.astro";
+import { LUGARES_LIBRES, LUGARES_TOTALES, SITIO } from "../config";
+
+const hayOferta = LUGARES_LIBRES > 0;
+const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_TOTALES - LUGARES_LIBRES);
 ---
 
-<section id="contacto" aria-labelledby="contacto-titulo" class="concreto bg-superficie px-5 py-20 sm:py-28">
-  <div class="mx-auto max-w-5xl">
-    <h2 id="contacto-titulo" class="titulo max-w-3xl text-3xl sm:text-5xl">
-      ¿Dónde está perdiendo tiempo o plata tu negocio?
-    </h2>
-    <span class="horizonte my-8"></span>
-    <p class="mb-8 text-xl text-tenue sm:text-2xl">Escribime y lo vemos juntos. Sin compromiso.</p>
-    <BotonWhatsApp />
+<section class="cierre" aria-labelledby="cierre">
+  <div class="contenedor">
+    {
+      hayOferta ? (
+        <>
+          <h2 id="cierre">Busco tres negocios para empezar</h2>
+          <ul class="lugares">
+            {lugares.map((libre, i) => (
+              <li class:list={{ libre }}>
+                <b>{i + 1}</b>
+                <span>{libre ? "Libre" : "Ocupado"}</span>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Estoy armando mis primeros casos. A los tres primeros no les cobro mi trabajo: pagan solo los costos, y los
+            saben antes de empezar.
+          </p>
+          <p>A cambio pido dos cosas: que me digas con sinceridad cómo te fue y que me dejes mostrarlo, con tu nombre o sin él.</p>
+          <p class="pregunta">¿Qué tarea querés dejar de hacer a mano?</p>
+          <Boton id="boton-cierre" />
+        </>
+      ) : (
+        <>
+          <h2 id="cierre">¿Qué tarea querés dejar de hacer a mano?</h2>
+          <p class="solo-texto">Contame cómo la hacés hoy y te digo si conviene automatizarla.</p>
+          <Boton id="boton-cierre" />
+        </>
+      )
+    }
   </div>
 </section>
+
+<footer>
+  <div class="contenedor pie">
+    <b>{SITIO.nombre}</b>
+    <span>Buenos Aires, Argentina</span>
+  </div>
+</footer>
+
+<style>
+  .cierre {
+    padding-block: 5rem;
+    color: var(--arena);
+    background: var(--carbon);
+  }
+
+  h2 {
+    max-width: 14ch;
+    font-size: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
+  }
+
+  .lugares {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    max-width: 34rem;
+    margin-block: 2rem;
+  }
+
+  .lugares li {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0.875rem 1rem;
+    border-radius: 12px;
+    color: var(--arena-apagado);
+    background: var(--carbon-alto);
+  }
+
+  .lugares b {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .lugares span {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .lugares .libre {
+    color: var(--carbon);
+    background: var(--arena);
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  .cierre p {
+    max-width: 38rem;
+  }
+
+  .cierre .pregunta {
+    margin-block: 2rem 1.5rem;
+    font-size: clamp(1.25rem, 1.2rem + 0.4vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .solo-texto {
+    margin-block: 1.25rem 2rem;
+  }
+
+  footer {
+    padding-block: 1.75rem;
+    color: var(--arena-apagado);
+    background: var(--carbon);
+  }
+
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    font-size: 1rem;
+  }
+
+  .pie b {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--arena);
+  }
+
+  @media (min-width: 60rem) {
+    .cierre {
+      padding-block: 8rem 6rem;
+    }
+  }
+</style>

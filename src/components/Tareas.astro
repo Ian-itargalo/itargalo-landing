@@ -1,0 +1,273 @@
+---
+const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde quedan?"];
+---
+
+<section class="seccion tareas" aria-labelledby="tareas">
+  <div class="contenedor">
+    <h2 id="tareas">Tres tareas que puedo sacarte de encima</h2>
+
+    <article class="tarea">
+      <div>
+        <h3>Contestar consultas</h3>
+        <p>
+          Tu WhatsApp responde precios, horarios y preguntas de siempre, también cuando cerraste. Lo que necesita una
+          persona te lo pasa a vos.
+        </p>
+      </div>
+      <div class="muestra entra" aria-hidden="true">
+        <ul class="consultas">
+          {consultas.map((consulta) => <li><span>{consulta}</span><b class="listo">Respondida</b></li>)}
+          <li><span>Quiero hablar con alguien</span><b class="tuya">Para vos</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tarea">
+      <div>
+        <h3>Recordar y hacer seguimiento</h3>
+        <p>
+          El aviso del turno sale solo. Si un presupuesto quedó sin respuesta, el sistema le vuelve a escribir al
+          cliente.
+        </p>
+      </div>
+      <div class="muestra entra" aria-hidden="true">
+        <ol class="recorrido">
+          <li><b>Lunes</b><span>Mandás el presupuesto</span></li>
+          <li><b>Jueves</b><span>El cliente no contestó</span></li>
+          <li class="solo"><b>Jueves</b><span>Le llega un mensaje para retomarlo</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="tarea">
+      <div>
+        <h3>Pasar datos y armar resúmenes</h3>
+        <p>Los pedidos llegan ordenados a tu planilla y al final del día recibís un resumen.</p>
+      </div>
+      <div class="muestra entra" aria-hidden="true">
+        <p class="pedido">Hola, te pido 2 docenas de facturas para el sábado. Soy Nora.</p>
+        <svg class="flecha" width="24" height="36" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" d="M12 2v30M4 24l8 8 8-8"></path>
+        </svg>
+        <dl class="celdas">
+          <div><dt>Cliente</dt><dd>Nora</dd></div>
+          <div><dt>Pedido</dt><dd>2 doc. facturas</dd></div>
+          <div><dt>Día</dt><dd>Sábado</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <p class="otra">¿La tuya no está acá? Contámela igual.</p>
+  </div>
+</section>
+
+<style>
+  .tareas {
+    padding-top: 0;
+  }
+
+  h2 {
+    max-width: 18ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .tarea {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--linea-clara);
+  }
+
+  .tarea p {
+    max-width: 30rem;
+    margin-top: 0.5rem;
+  }
+
+  .muestra {
+    padding: 1.25rem;
+    border-radius: var(--radio-tarjeta);
+    font-size: 1rem;
+    line-height: 1.4;
+    background: var(--arena);
+  }
+
+  .consultas {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .consultas li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 10px;
+    background: var(--arena-claro);
+  }
+
+  .consultas b {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gris-calido);
+  }
+
+  .consultas .tuya {
+    padding: 0.25rem 0.625rem;
+    border-radius: 8px;
+    font-weight: 700;
+    color: var(--carbon);
+    background: var(--dorado);
+  }
+
+  .recorrido li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    gap: 0.5rem;
+    padding: 0 0 1.5rem 1.75rem;
+  }
+
+  .recorrido li:last-child {
+    padding-bottom: 0;
+  }
+
+  .recorrido li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0.25rem;
+    left: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 3px solid var(--carbon);
+    border-radius: 50%;
+    background: var(--arena);
+  }
+
+  .recorrido li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    bottom: -0.25rem;
+    left: calc(0.45rem - 1px);
+    width: 2px;
+    background: var(--carbon);
+  }
+
+  .recorrido b {
+    font-weight: 700;
+  }
+
+  .recorrido .solo {
+    font-weight: 600;
+  }
+
+  .recorrido .solo::before {
+    background: var(--dorado);
+  }
+
+  .muestra .pedido {
+    width: fit-content;
+    max-width: 22rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--arena-claro);
+  }
+
+  .flecha {
+    margin: 0.75rem 1rem;
+  }
+
+  .celdas {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--arena-claro);
+  }
+
+  .celdas div {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .celdas div + div {
+    border-left: 1px solid var(--linea-clara);
+  }
+
+  .celdas dt {
+    font-size: 0.875rem;
+    color: var(--gris-calido);
+  }
+
+  .celdas dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .otra {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--linea-clara);
+    max-width: none;
+    font-size: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
+    font-weight: 700;
+  }
+
+  @media (min-width: 60rem) {
+    h2 {
+      margin-bottom: 4rem;
+    }
+
+    .tarea {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5rem;
+      padding-block: 3.5rem;
+    }
+
+    .muestra {
+      padding: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .flecha path {
+        stroke-dasharray: 1;
+        animation: trazar linear both;
+        animation-timeline: view();
+        animation-range: entry 100% cover 45%;
+      }
+
+      .celdas div {
+        animation: llenar linear both;
+        animation-timeline: view();
+        animation-range: entry 100% cover 40%;
+      }
+
+      .celdas div:nth-child(2) {
+        animation-range: entry 100% cover 46%;
+      }
+
+      .celdas div:nth-child(3) {
+        animation-range: entry 100% cover 52%;
+      }
+    }
+  }
+
+  @keyframes trazar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes llenar {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+</style>
