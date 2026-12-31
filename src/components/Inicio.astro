@@ -1,0 +1,27 @@
+---
+// La página principal entera. La usan las tres páginas de idioma: /, /en/ y /it/.
+import Layout from "../layouts/Layout.astro";
+import Encabezado from "./Encabezado.astro";
+import Portada from "./Portada.astro";
+import Problema from "./Problema.astro";
+import Tareas from "./Tareas.astro";
+import Proceso from "./Proceso.astro";
+import Historia from "./Historia.astro";
+import Dudas from "./Dudas.astro";
+import Cierre from "./Cierre.astro";
+import Flotante from "./Flotante.astro";
+---
+
+<Layout>
+  <Encabezado />
+  <main id="contenido">
+    <Portada />
+    <Problema />
+    <Tareas />
+    <Proceso />
+    <Historia />
+    <Dudas />
+    <Cierre />
+  </main>
+  <Flotante />
+</Layout>

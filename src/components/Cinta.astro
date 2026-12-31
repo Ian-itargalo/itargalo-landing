@@ -1,18 +1,13 @@
 ---
 // Una cinta que pasa con las tareas que se pueden automatizar. Es un adorno: los lectores de pantalla la saltean.
-const tareas = [
-  "Contestar consultas",
-  "Recordar turnos",
-  "Seguir presupuestos",
-  "Confirmar reservas",
-  "Pasar pedidos a la planilla",
-  "Armar resúmenes",
-];
+import { textos } from "../i18n";
+
+const { t } = textos(Astro.currentLocale);
 ---
 
 <div class="cinta" aria-hidden="true">
   <div class="pista">
-    {[0, 1].map(() => <ul>{tareas.map((tarea) => <li>{tarea}</li>)}</ul>)}
+    {[0, 1].map(() => <ul>{t.cinta.map((tarea) => <li>{tarea}</li>)}</ul>)}
   </div>
 </div>
 

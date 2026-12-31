@@ -1,5 +1,6 @@
 ---
-import { WHATSAPP_URL } from "../config";
+import { whatsappUrl } from "../config";
+import { textos } from "../i18n";
 import Icono from "./Icono.astro";
 
 interface Props {
@@ -9,11 +10,12 @@ interface Props {
   /** Dónde está el botón: con ese nombre se cuenta el toque en el contador. */
   lugar?: string;
 }
-const { texto = "Escribime por WhatsApp", chico = false, id, lugar = "pagina" } = Astro.props;
+const { t } = textos(Astro.currentLocale);
+const { texto = t.whatsapp.boton, chico = false, id, lugar = "pagina" } = Astro.props;
 ---
 
 <a
-  href={WHATSAPP_URL}
+  href={whatsappUrl(t.whatsapp.mensaje)}
   id={id}
   target="_blank"
   rel="noopener"
@@ -23,7 +25,7 @@ const { texto = "Escribime por WhatsApp", chico = false, id, lugar = "pagina" } 
 >
   <Icono nombre="whatsapp" lado={chico ? 20 : 22} />
   {texto}{" "}
-  <span class="solo-lector">(abre WhatsApp en otra pestaña)</span>
+  <span class="solo-lector">{t.whatsapp.lector}</span>
 </a>
 
 <style>

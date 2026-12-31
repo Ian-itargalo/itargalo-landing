@@ -1,39 +1,15 @@
 ---
-const dudas = [
-  {
-    duda: "¿Y si le contesta cualquier cosa a un cliente?",
-    respuesta:
-      "Es lo primero que probamos. Antes de activarla le hacemos las preguntas difíciles, con casos tuyos. No atiende a nadie hasta que estés conforme con cómo contesta. Lo que no sabe te lo pasa a vos.",
-  },
-  {
-    duda: "Mis clientes quieren hablar con una persona.",
-    respuesta:
-      "Van a poder. Se contesta solo lo que se repite: precio, horario, dirección. Si alguien necesita hablar, la charla te llega a vos.",
-  },
-  {
-    duda: "Esto debe ser caro para un negocio chico.",
-    respuesta:
-      "A veces no conviene. Si la tarea te lleva diez minutos por semana, te digo que la sigas haciendo a mano. Si conviene, sabés cuánto sale antes de empezar.",
-  },
-  {
-    duda: "¿En qué se diferencia de un programa de chatbots?",
-    respuesta:
-      "Esos programas los tenés que configurar y mantener vos. Acá lo armo yo, con tus horarios, tus precios y tu forma de contestar, y te lo dejo andando. Si después hay algo para cambiar, me escribís a mí.",
-  },
-  {
-    duda: "¿Y si después desaparecés?",
-    respuesta:
-      "Te dejo escrito cómo funciona todo, para que no dependas de mí. Si querés que lo mantenga yo, lo acordamos aparte.",
-  },
-];
+import { textos } from "../i18n";
+
+const { t } = textos(Astro.currentLocale);
 ---
 
 <section class="seccion dudas" aria-labelledby="dudas">
   <div class="contenedor">
-    <h2 id="dudas" data-ver>Lo que yo preguntaría antes de contratarme</h2>
+    <h2 id="dudas" data-ver>{t.dudas.titulo}</h2>
     <div class="lista">
       {
-        dudas.map(({ duda, respuesta }, indice) => (
+        t.dudas.lista.map(({ duda, respuesta }, indice) => (
           <details open={indice === 0} data-ver style={`--orden:${indice}`}>
             <summary>
               <h3>{duda}</h3>

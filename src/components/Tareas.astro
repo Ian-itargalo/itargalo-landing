@@ -1,75 +1,82 @@
 ---
-const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde quedan?"];
+import { textos } from "../i18n";
+
+const { t } = textos(Astro.currentLocale);
+const { consultas, seguimiento, datos } = t.tareas;
 ---
 
 <section class="seccion tareas" aria-labelledby="tareas">
   <div class="contenedor">
-    <h2 id="tareas" data-ver>Tres tareas que puedo sacarte de encima</h2>
+    <h2 id="tareas" data-ver>{t.tareas.titulo}</h2>
 
     <article class="tarea">
       <div data-ver>
-        <h3>Contestar consultas</h3>
-        <p>
-          Tu WhatsApp responde precios, horarios y preguntas de siempre, también cuando cerraste. Lo que necesita una
-          persona te lo pasa a vos.
-        </p>
+        <h3>{consultas.titulo}</h3>
+        <p>{consultas.texto}</p>
       </div>
       <div class="muestra" data-ver aria-hidden="true">
         <ul class="consultas">
           {
-            consultas.map((consulta, i) => (
+            consultas.preguntas.map((consulta, i) => (
               <li style={`--f:${i}`}>
                 <span>{consulta}</span>
                 <b class="listo">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 8.5l3.2 3.2L13 5" />
                   </svg>
-                  Respondida
+                  {consultas.respondida}
                 </b>
               </li>
             ))
           }
-          <li style={`--f:${consultas.length}`}><span>Quiero hablar con alguien</span><b class="tuya">Para vos</b></li>
+          <li style={`--f:${consultas.preguntas.length}`}><span>{consultas.hablar}</span><b class="tuya">{consultas.paraVos}</b></li>
         </ul>
       </div>
     </article>
 
     <article class="tarea">
       <div data-ver>
-        <h3>Recordar y hacer seguimiento</h3>
-        <p>
-          El aviso del turno sale solo. Si un presupuesto quedó sin respuesta, el sistema le vuelve a escribir al
-          cliente.
-        </p>
+        <h3>{seguimiento.titulo}</h3>
+        <p>{seguimiento.texto}</p>
       </div>
       <div class="muestra" data-ver aria-hidden="true">
         <ol class="recorrido">
-          <li style="--f:0"><b>Lunes</b><span>Mandás el presupuesto</span></li>
-          <li style="--f:1"><b>Jueves</b><span>El cliente no contestó</span></li>
-          <li style="--f:2" class="solo"><b>Jueves</b><span>Le llega un mensaje para retomarlo</span></li>
+          {
+            seguimiento.recorrido.map(([dia, hecho], i) => (
+              <li style={`--f:${i}`} class:list={{ solo: i === 2 }}>
+                <b>{dia}</b>
+                <span>{hecho}</span>
+              </li>
+            ))
+          }
         </ol>
       </div>
     </article>
 
     <article class="tarea">
       <div data-ver>
-        <h3>Pasar datos y armar resúmenes</h3>
-        <p>Los pedidos llegan ordenados a tu planilla y al final del día recibís un resumen.</p>
+        <h3>{datos.titulo}</h3>
+        <p>{datos.texto}</p>
       </div>
       <div class="muestra" data-ver aria-hidden="true">
-        <p class="pedido">Hola, te pido 2 docenas de facturas para el sábado. Soy Nora.</p>
+        <p class="pedido">{datos.pedido}</p>
         <svg class="flecha" width="24" height="36" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path pathLength="1" d="M12 2v30M4 24l8 8 8-8"></path>
         </svg>
         <dl class="celdas">
-          <div style="--f:0"><dt>Cliente</dt><dd>Nora</dd></div>
-          <div style="--f:1"><dt>Pedido</dt><dd>2 doc. facturas</dd></div>
-          <div style="--f:2"><dt>Día</dt><dd>Sábado</dd></div>
+          {
+            datos.celdas.map(([nombre, valor], i) => (
+              <div style={`--f:${i}`}>
+                <dt>{nombre}</dt>
+                <dd>{valor}</dd>
+              </div>
+            ))
+          }
         </dl>
       </div>
     </article>
 
-    <p class="otra" data-ver>¿La tuya no está acá? Contámela igual.</p>
+    <p class="otra" data-ver>{t.tareas.otra}</p>
   </div>
 </section>
 
@@ -231,6 +238,25 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
   .celdas dd {
     margin: 0;
     font-weight: 700;
+  }
+
+  /* En los celulares angostos las tres celdas no entran lado a lado: van una debajo de la otra. */
+  @media (max-width: 25.99rem) {
+    .celdas {
+      grid-template-columns: 1fr;
+    }
+
+    .celdas div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .celdas div + div {
+      border-top: 1px solid var(--linea-clara);
+      border-left: 0;
+    }
   }
 
   .otra {

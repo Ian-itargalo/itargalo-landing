@@ -2,37 +2,35 @@
 import { Image } from "astro:assets";
 import Boton from "./Boton.astro";
 import logo from "../assets/logo.png";
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+import { textos } from "../i18n";
+import Idiomas from "./Idiomas.astro";
 
 // Los enlaces apuntan al título de cada sección. Fuera de la página principal (la de error), llevan primero a ella.
-const enInicio = Astro.url.pathname.replace(/\/$/, "") === base;
-const hacia = (ancla: string) => (enInicio ? ancla : `${base}/${ancla}`);
-const enlaces = [
-  { texto: "Qué automatizo", destino: "#tareas" },
-  { texto: "Cómo trabajo", destino: "#proceso" },
-  { texto: "Quién soy", destino: "#historia" },
-  { texto: "Dudas", destino: "#dudas" },
-];
+const { t, inicio } = textos(Astro.currentLocale);
+const enInicio = Astro.url.pathname.replace(/\/$/, "") === inicio.replace(/\/$/, "");
+const hacia = (ancla: string) => (enInicio ? ancla : `${inicio}${ancla}`);
+const destinos = ["#tareas", "#proceso", "#historia", "#dudas"];
+const enlaces = t.menu.enlaces.map((texto, i) => ({ texto, destino: destinos[i] }));
 ---
 
 <header class="encabezado">
   <div class="contenedor fila">
-    <a href={`${base}/`} class="nombre" aria-label="itargalo, inicio">
+    <a href={inicio} class="nombre" aria-label={t.menu.inicio}>
       <Image src={logo} alt="" height={80} loading="eager" />
     </a>
 
-    <nav class="menu-ancho" aria-label="Secciones">
+    <nav class="menu-ancho" aria-label={t.menu.secciones}>
       <ul>
         {enlaces.map(({ texto, destino }) => <li><a href={hacia(destino)}>{texto}</a></li>)}
       </ul>
     </nav>
 
     <div class="derecha">
-      <div class="accion"><Boton texto="Escribime" chico lugar="encabezado" /></div>
+      <div class="accion"><Boton texto={t.whatsapp.corto} chico lugar="encabezado" /></div>
+      <Idiomas />
 
       <details class="menu-angosto">
-        <summary aria-label="Menú">
+        <summary aria-label={t.menu.abrir}>
           <svg class="abrir" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
@@ -40,7 +38,7 @@ const enlaces = [
             <path d="M6 6l12 12M18 6L6 18"></path>
           </svg>
         </summary>
-        <nav aria-label="Secciones">
+        <nav aria-label={t.menu.secciones}>
           <ul>
             {enlaces.map(({ texto, destino }, i) => <li style={`--i:${i}`}><a href={hacia(destino)}>{texto}</a></li>)}
           </ul>

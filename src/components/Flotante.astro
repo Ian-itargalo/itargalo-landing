@@ -1,19 +1,22 @@
 ---
 // El botón de WhatsApp que acompaña mientras se baja por la página.
 // Se esconde cuando el botón grande de la portada está a la vista y en todo el cierre, para no mostrar dos iguales.
-import { WHATSAPP_URL } from "../config";
+import { whatsappUrl } from "../config";
+import { textos } from "../i18n";
 import Icono from "./Icono.astro";
+
+const { t } = textos(Astro.currentLocale);
 ---
 
 <a
-  href={WHATSAPP_URL}
+  href={whatsappUrl(t.whatsapp.mensaje)}
   target="_blank"
   rel="noopener"
   class="flotante"
   data-goatcounter-click="whatsapp-flotante"
   data-goatcounter-title="WhatsApp: flotante"
 >
-  <span class="texto">Escribime <span class="solo-lector">por WhatsApp (abre en otra pestaña)</span></span>
+  <span class="texto">{t.whatsapp.corto} <span class="solo-lector">{t.whatsapp.flotanteLector}</span></span>
   <span class="circulo"><Icono nombre="whatsapp" lado={28} /></span>
 </a>
 

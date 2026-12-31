@@ -5,6 +5,10 @@ import Cinta from "./Cinta.astro";
 import Redes from "./Redes.astro";
 import logo from "../assets/logo.png";
 import { LUGARES_LIBRES, LUGARES_TOTALES, SITIO } from "../config";
+import { textos } from "../i18n";
+import Idiomas from "./Idiomas.astro";
+
+const { t } = textos(Astro.currentLocale);
 
 const hayOferta = LUGARES_LIBRES > 0;
 const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_TOTALES - LUGARES_LIBRES);
@@ -17,27 +21,23 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
     {
       hayOferta ? (
         <>
-          <h2 id="cierre" data-ver>Busco tres negocios para empezar</h2>
+          <h2 id="cierre" data-ver>{t.cierre.titulo}</h2>
           <ul class="lugares">
             {lugares.map((libre, i) => (
               <li class:list={{ libre }} data-ver style={`--orden:${i * 1.5}`}>
                 <b>{i + 1}</b>
-                <span>{libre ? "Libre" : "Ocupado"}</span>
+                <span>{libre ? t.cierre.libre : t.cierre.ocupado}</span>
               </li>
             ))}
           </ul>
-          <p data-ver>
-            Estoy armando mis primeros casos. A los tres primeros no les cobro mi trabajo: pagan solo los costos, y los
-            saben antes de empezar.
-          </p>
-          <p data-ver>A cambio pido dos cosas: que me digas con sinceridad cómo te fue y que me dejes mostrarlo, con tu nombre o sin él.</p>
-          <p class="pregunta" data-ver>¿Qué tarea querés dejar de hacer a mano?</p>
+          {t.cierre.parrafos.map((parrafo) => <p data-ver>{parrafo}</p>)}
+          <p class="pregunta" data-ver>{t.cierre.pregunta}</p>
           <Boton id="boton-cierre" lugar="cierre" />
         </>
       ) : (
         <>
-          <h2 id="cierre" data-ver>¿Qué tarea querés dejar de hacer a mano?</h2>
-          <p class="solo-texto" data-ver>Contame cómo la hacés hoy y te digo si conviene automatizarla.</p>
+          <h2 id="cierre" data-ver>{t.cierre.pregunta}</h2>
+          <p class="solo-texto" data-ver>{t.cierre.sinOferta}</p>
           <Boton id="boton-cierre" lugar="cierre" />
         </>
       )
@@ -49,7 +49,8 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
   <div class="contenedor pie">
     <Image src={logo} alt={SITIO.nombre} height={80} />
     <Redes />
-    <span class="lugar">Buenos Aires, Argentina</span>
+    <Idiomas />
+    <span class="lugar">{t.cierre.lugar}</span>
   </div>
 </footer>
 
@@ -94,10 +95,26 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
 
   .lugares {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
     max-width: 34rem;
     margin-block: 2rem;
+  }
+
+  /* En los celulares más angostos, "Occupato" o "Ocupado" no entran con el tamaño normal. */
+  @media (max-width: 23.99rem) {
+    .lugares {
+      gap: 0.5rem;
+    }
+
+    .lugares li {
+      padding-inline: 0.625rem;
+    }
+
+    .lugares span {
+      gap: 0.375rem;
+      font-size: 0.875rem;
+    }
   }
 
   .lugares li {

@@ -1,23 +1,15 @@
 ---
-const pasos = [
-  { nombre: "Me contás cómo la hacés hoy.", texto: "Por WhatsApp o en una llamada." },
-  {
-    nombre: "Te digo si conviene automatizarla.",
-    texto: "Si conviene, te paso qué haría y cuánto sale. Si no, también te lo digo.",
-  },
-  {
-    nombre: "La armo y la probamos con casos tuyos.",
-    texto: "Te enseño a usarla y queda funcionando.",
-  },
-];
+import { textos } from "../i18n";
+
+const { t } = textos(Astro.currentLocale);
 ---
 
 <section class="seccion proceso" aria-labelledby="proceso">
   <div class="contenedor">
-    <h2 id="proceso" data-ver>Empezamos por una sola tarea</h2>
+    <h2 id="proceso" data-ver>{t.proceso.titulo}</h2>
     <ol>
       {
-        pasos.map((paso, indice) => (
+        t.proceso.pasos.map((paso, indice) => (
           <li data-ver style={`--orden:${indice * 2}`}>
             <span class="numero" aria-hidden="true">{indice + 1}</span>
             <h3>{paso.nombre}</h3>
@@ -26,7 +18,7 @@ const pasos = [
         ))
       }
     </ol>
-    <p class="despues" data-ver>Cuando esa anda, vemos si vale la pena sumar otra.</p>
+    <p class="despues" data-ver>{t.proceso.despues}</p>
   </div>
 </section>
 

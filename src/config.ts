@@ -3,20 +3,17 @@
 // Número de WhatsApp en formato internacional, solo dígitos y sin "+".
 export const WHATSAPP_NUMERO = "5491177421692";
 
-export const WHATSAPP_MENSAJE = "Hola Ian, vi tu página. La tarea que más tiempo me lleva es: ";
-
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`;
+// El enlace a WhatsApp con el mensaje ya escrito. El mensaje cambia con el idioma (src/i18n).
+export const whatsappUrl = (mensaje: string) => `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
 
 // Lugares que quedan de la oferta de los primeros tres negocios.
 // Bajarlo cada vez que se ocupa uno. En 0, el cierre pasa solo a la versión sin oferta.
 export const LUGARES_TOTALES = 3;
 export const LUGARES_LIBRES = 3;
 
+// El título y la descripción para buscadores están con los demás textos, en src/i18n.
 export const SITIO = {
   nombre: "itargalo",
-  titulo: "itargalo | Automatización para negocios y profesionales",
-  descripcion:
-    "Automatizo las tareas que se repiten en tu negocio o en tu consultorio: contestar consultas, recordar turnos y seguir presupuestos. Contame cuál te saca más tiempo.",
 };
 
 // Redes de Ian. Se muestran en "Quién soy" y en el pie. Para sacar una, borrar su línea.

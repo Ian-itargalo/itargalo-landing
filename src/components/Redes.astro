@@ -1,12 +1,14 @@
 ---
 // Enlaces a las redes de Ian. Con `nombres`, cada dibujo va acompañado del nombre de la red.
 import { REDES } from "../config";
+import { textos } from "../i18n";
 import Icono from "./Icono.astro";
 
 interface Props {
   nombres?: boolean;
 }
 const { nombres = false } = Astro.props;
+const { t } = textos(Astro.currentLocale);
 ---
 
 <ul class:list={["redes", { nombres }]}>
@@ -22,7 +24,7 @@ const { nombres = false } = Astro.props;
         >
           <Icono nombre={red.icono} lado={20} />
           <span class:list={{ "solo-lector": !nombres }}>{red.nombre}</span>{" "}
-          <span class="solo-lector">(abre en otra pestaña)</span>
+          <span class="solo-lector">{t.comun.otraPestana}</span>
         </a>
       </li>
     ))

@@ -26,6 +26,7 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 
 ## Contenido y marca
 - El texto aprobado vive en la nota de Obsidian `10_Projects/Itargalo - Landing - Mensaje y texto.md`. Si el texto cambia, se cambia primero ahí.
+- Idiomas: español (origen, en la raíz), inglés (`/en/`) e italiano (`/it/`). Todos los textos visibles están en `src/i18n/es.ts`, `en.ts` e `it.ts`, con las mismas claves; ningún componente lleva texto escrito a mano. Un cambio de texto se hace primero en español (y en la nota de Obsidian) y después en los otros dos archivos. Los componentes leen con `textos(Astro.currentLocale)`. La página de error es una sola (GitHub Pages no permite una por idioma) y va en español. La imagen para compartir también está solo en español.
 - Posicionamiento y palabras prohibidas: `.agents/product-marketing.md`.
 - Nunca usar "monitoreo", "central" ni "respuesta ante eventos" (Ley 12.297 de la Provincia de Buenos Aires). Nunca "agencia".
 - Sin testimonios, cifras ni precios inventados.
@@ -39,7 +40,7 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
   - Sin rebote: las entradas usan la curva `--salida`. Los latidos (botón flotante, botón del cierre, punto del recorrido) corren tres veces y paran; solo queda latiendo el punto de los lugares libres.
   - Cada `@keyframes` lleva adelante el nombre de su componente (`portada-`, `tarea-`…): Astro no los aísla y dos con el mismo nombre se pisan.
 - El botón flotante y el del encabezado aparecen cuando `<html>` tiene la clase `sigue`, que pone `Flotante.astro`.
-- El número de WhatsApp, las redes de Ian y los textos del sitio para buscadores: `src/config.ts`.
+- El número de WhatsApp y las redes de Ian: `src/config.ts`. El mensaje ya escrito de WhatsApp y los textos para buscadores van por idioma, en `src/i18n`.
 - Contador de visitas: GoatCounter, sin cookies. `public/count.js` es el archivo oficial copiado tal cual (no editarlo) y la dirección está en `CONTADOR` de `src/config.ts` y en la política de seguridad de `astro.config.mjs`. Los toques se cuentan con `data-goatcounter-click`: los botones de WhatsApp con el `lugar` de `Boton.astro` (`whatsapp-portada`, `whatsapp-cierre`…) y las redes como `red-instagram`… No cuenta en localhost.
 - Logo: `src/assets/logo.png` (logotipo con el ojo, fondo transparente, solo para fondos oscuros). El isotipo va en `public/favicon.png` y `public/apple-touch-icon.png`. No redibujarlo ni escribir "itargalo" con otra fuente como logo.
 - El sitio vive en una subcarpeta (`base` en `astro.config.mjs`): los enlaces internos y los archivos de `public/` se arman con `import.meta.env.BASE_URL`.

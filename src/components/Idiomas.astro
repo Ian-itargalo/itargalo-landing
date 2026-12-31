@@ -1,0 +1,67 @@
+---
+// Selector de idioma: tres enlaces a la misma página en español, inglés e italiano.
+import { IDIOMAS, inicioDe, textos, type Idioma } from "../i18n";
+
+const { idioma, t } = textos(Astro.currentLocale);
+const codigos = Object.keys(IDIOMAS) as Idioma[];
+---
+
+<nav class="idiomas" aria-label={t.comun.idioma}>
+  <ul>
+    {
+      codigos.map((codigo) => (
+        <li>
+          <a
+            href={inicioDe(codigo)}
+            lang={IDIOMAS[codigo].lang}
+            hreflang={IDIOMAS[codigo].lang}
+            aria-current={codigo === idioma ? "true" : undefined}
+            data-goatcounter-click={`idioma-${codigo}`}
+            data-goatcounter-title={`Idioma: ${IDIOMAS[codigo].nombre}`}
+          >
+            <span aria-hidden="true">{IDIOMAS[codigo].corto}</span>
+            <span class="solo-lector">{IDIOMAS[codigo].nombre}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    align-items: center;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 2.125rem;
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--arena-apagado);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  @media (max-width: 21.99rem) {
+    a {
+      min-width: 1.875rem;
+    }
+  }
+
+  a:hover {
+    color: var(--arena-claro);
+  }
+
+  /* El idioma que se está leyendo va en dorado, con una línea debajo. */
+  a[aria-current] {
+    color: var(--dorado);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+</style>

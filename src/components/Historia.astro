@@ -1,36 +1,24 @@
 ---
 import { Image } from "astro:assets";
 import foto from "../assets/ian.jpg";
+import { textos } from "../i18n";
 import Redes from "./Redes.astro";
+
+const { t } = textos(Astro.currentLocale);
+const parrafos = t.historia.parrafos;
 ---
 
 <section class="seccion" aria-labelledby="historia">
   <div class="contenedor grilla">
     <div class="marco" data-ver>
-      <Image src={foto} alt="Ian cortando lechuga en la cocina del restaurante." widths={[400, 720, 1080]} sizes="(min-width: 60rem) 26rem, 90vw" class="foto" />
+      <Image src={foto} alt={t.historia.foto} widths={[400, 720, 1080]} sizes="(min-width: 60rem) 26rem, 90vw" class="foto" />
     </div>
     <div class="texto">
-      <h2 id="historia" data-ver>Esto empezó en la cocina de un restaurante en Italia</h2>
-      <p data-ver style="--orden:1">
-        Trabajaba de ayudante de cocina. Con la cocina a full, además había que controlar la mercadería y hablar con
-        los proveedores para hacer los pedidos.
-      </p>
-      <p data-ver style="--orden:2">
-        En esa época estaba estudiando inteligencia artificial y pensé: esto se tiene que hacer automático. Nadie puede
-        tener la cabeza en tantas cosas a la vez.
-      </p>
-      <p data-ver style="--orden:3">
-        Seguí estudiando y armé mis propias automatizaciones. Hoy las uso todos los días para organizar mi trabajo y
-        producir mis videos.
-      </p>
-      <p data-ver style="--orden:4">
-        Podía empezar en Europa. Preferí volver a la Argentina, donde conozco las reglas del juego. Hoy armo itargalo
-        con mi familia, desde Buenos Aires.
-      </p>
-      <p data-ver style="--orden:5">Ahora busco los primeros tres negocios para hacer lo mismo con sus tareas.</p>
-      <p class="firma" data-ver style="--orden:6">Ian</p>
-      <div class="videos" data-ver style="--orden:7">
-        <p>Mirá mis videos:</p>
+      <h2 id="historia" data-ver>{t.historia.titulo}</h2>
+      {parrafos.map((parrafo, i) => <p data-ver style={`--orden:${i + 1}`}>{parrafo}</p>)}
+      <p class="firma" data-ver style={`--orden:${parrafos.length + 1}`}>Ian</p>
+      <div class="videos" data-ver style={`--orden:${parrafos.length + 2}`}>
+        <p>{t.historia.videos}</p>
         <Redes nombres />
       </div>
     </div>

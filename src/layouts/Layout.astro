@@ -3,37 +3,44 @@ import "@fontsource-variable/montserrat";
 import fuente from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import { CONTADOR, SITIO } from "../config";
+import { IDIOMAS, inicioDe, textos, type Idioma } from "../i18n";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const url = new URL(`${base}/`, Astro.site).href;
+const { idioma, t, datos } = textos(Astro.currentLocale);
+const direccion = (codigo: Idioma) => new URL(inicioDe(codigo), Astro.site).href;
+const url = direccion(idioma);
+const idiomas = Object.keys(IDIOMAS) as Idioma[];
 const imagen = new URL(`${base}/compartir.png`, Astro.site).href;
 
 interface Props {
   titulo?: string;
   sinIndexar?: boolean;
 }
-const { titulo = SITIO.titulo, sinIndexar = false } = Astro.props;
+const { titulo = t.sitio.titulo, sinIndexar = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es-AR">
+<html lang={datos.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     {sinIndexar && <meta name="robots" content="noindex" />}
-    <meta name="description" content={SITIO.descripcion} />
+    <meta name="description" content={t.sitio.descripcion} />
     {!sinIndexar && <link rel="canonical" href={url} />}
+    {/* Le avisa a los buscadores que la misma página está en tres idiomas. */}
+    {!sinIndexar && idiomas.map((codigo) => <link rel="alternate" hreflang={codigo} href={direccion(codigo)} />)}
+    {!sinIndexar && <link rel="alternate" hreflang="x-default" href={direccion("es")} />}
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#1a1714" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale" content={datos.og} />
     <meta property="og:site_name" content={SITIO.nombre} />
-    <meta property="og:title" content={SITIO.titulo} />
-    <meta property="og:description" content={SITIO.descripcion} />
+    <meta property="og:title" content={t.sitio.titulo} />
+    <meta property="og:description" content={t.sitio.descripcion} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={imagen} />
     <meta property="og:image:width" content="1200" />
@@ -48,7 +55,7 @@ const { titulo = SITIO.titulo, sinIndexar = false } = Astro.props;
     </script>
   </head>
   <body>
-    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    <a href="#contenido" class="saltar">{t.comun.saltar}</a>
     <slot />
     {/* Contador de visitas (GoatCounter): sin cookies y sin datos personales. El archivo se sirve desde este sitio. */}
     <script is:inline data-goatcounter={CONTADOR} async src={`${base}/count.js`}></script>

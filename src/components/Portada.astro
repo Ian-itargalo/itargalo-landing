@@ -1,102 +1,46 @@
 ---
 // Portada y demostración. En la computadora, los textos bajan a la izquierda y la escena queda fija
 // a la derecha. En el celular, la escena queda fija arriba y los textos pasan por debajo.
+import { textos } from "../i18n";
 import Boton from "./Boton.astro";
 
-// Los ejemplos de la demostración, uno por rubro. Son datos inventados y la escena lo dice ("Ejemplo").
-// En cada planilla, la segunda fila es la que entra de noche.
-const rubros = [
-  {
-    nombre: "Consultorio",
-    mensajes: [
-      "Hola, ¿tenés turno para mañana?",
-      "Hola, Caro. Sí, a las 10:30 o a las 16:00. ¿Cuál te sirve?",
-      "10:30",
-      "Listo, te espero mañana a las 10:30.",
-    ],
-    planilla: "Turnos",
-    filas: [["09:00", "Marta"], ["10:30", "Caro"], ["12:00", "Luis"], ["16:00", "Libre"]],
-    resumen: "Anoche entró 1 turno nuevo. No quedó nadie sin respuesta.",
-    anotado: "El turno queda anotado.",
-  },
-  {
-    nombre: "Gastronomía",
-    mensajes: [
-      "Hola, ¿tienen mesa para 4 mañana a la noche?",
-      "Hola, Flor. Sí, a las 20:30 o a las 22:00. ¿Cuál te sirve?",
-      "20:30",
-      "Listo, mesa para 4 mañana a las 20:30.",
-    ],
-    planilla: "Reservas",
-    filas: [["20:00", "Vega · 2"], ["20:30", "Flor · 4"], ["21:30", "Ruiz · 6"], ["22:00", "Libre"]],
-    resumen: "Anoche entró 1 reserva nueva. No quedó nadie sin respuesta.",
-    anotado: "La reserva queda anotada.",
-  },
-  {
-    nombre: "Comercio",
-    mensajes: [
-      "Hola, ¿tienen la campera negra en M?",
-      "Hola, Nico. Sí, queda una en M. ¿Te la reservo hasta mañana?",
-      "Sí, dale",
-      "Listo, te la guardo hasta mañana a las 18.",
-    ],
-    planilla: "Pedidos",
-    filas: [["Envío", "Sofía"], ["Reserva", "Nico"], ["Retira", "Paula"], ["Envío", "Diego"]],
-    resumen: "Anoche entró 1 reserva nueva. No quedó nadie sin respuesta.",
-    anotado: "El pedido queda anotado.",
-  },
-  {
-    nombre: "Estética",
-    mensajes: [
-      "Hola, ¿tenés turno mañana para color?",
-      "Hola, Juli. Sí, a las 17:30 o a las 19:30. ¿Cuál te sirve?",
-      "17:30",
-      "Listo, te espero mañana a las 17:30.",
-    ],
-    planilla: "Turnos",
-    filas: [["16:00", "Sol · corte"], ["17:30", "Juli · color"], ["18:30", "Ema · uñas"], ["19:30", "Libre"]],
-    resumen: "Anoche entró 1 turno nuevo. No quedó nadie sin respuesta.",
-    anotado: "El turno queda anotado.",
-  },
-];
+const { t } = textos(Astro.currentLocale);
+const p = t.portada;
+
+// Los ejemplos de la demostración, uno por rubro, están con los demás textos (src/i18n).
+const rubros = p.rubros;
 const inicial = rubros[0];
 
 // El título va palabra por palabra para que cada una pueda entrar con su movimiento.
-const titulo = "Dejá de hacer a mano lo que se puede hacer".split(" ");
+const titulo = p.titulo.split(" ");
 
-const pasos = [
-  { titulo: "Te escriben a la noche y la respuesta sale sola.", texto: "Con tus horarios y tus precios. Si hace falta una persona, te lo pasa a vos." },
-  { titulo: inicial.anotado, texto: "Nadie lo copia del chat a la planilla." },
-  { titulo: "Abrís y ya está hecho.", texto: "Te llega un resumen de lo que pasó mientras no estabas." },
-];
+// El título del segundo paso depende del rubro elegido.
+const pasos = p.pasos.map((paso, i) => (i === 1 ? { ...paso, titulo: inicial.anotado } : paso));
 ---
 
-<section class="portada" aria-labelledby="titulo" data-rubros={JSON.stringify(rubros)}>
+<section class="portada" aria-labelledby="titulo" data-rubros={JSON.stringify(rubros)} data-libre={p.libre}>
   <div class="contenedor grilla">
     <div class="inicio">
       <h1 id="titulo">
-        {titulo.map((palabra, i) => <><span class="palabra" style={`--i:${i}`}><span>{palabra}</span></span>{" "}</>)}<span class="palabra" style={`--i:${titulo.length + 1}`}><span class="destacada">solo</span></span>
+        {titulo.map((palabra, i) => <><span class="palabra" style={`--i:${i}`}><span>{palabra}</span></span>{" "}</>)}<span class="palabra" style={`--i:${titulo.length + 1}`}><span class="destacada">{p.destacada}</span></span>
       </h1>
-      <p class="bajada">
-        Automatizo las tareas que se repiten en tu negocio o en tu consultorio: contestar consultas por WhatsApp,
-        recordar turnos y seguir presupuestos. Me contás cuál te saca más tiempo y la dejo funcionando.
-      </p>
+      <p class="bajada">{p.bajada}</p>
       <Boton id="boton-portada" lugar="portada" />
-      <p class="nota">Te contesto yo, Ian. La primera charla es gratis.</p>
+      <p class="nota">{p.nota}</p>
     </div>
 
     <div class="fija">
       <div class="rubros" role="group" aria-labelledby="rubros-titulo" hidden>
-        <p id="rubros-titulo">Mirá el ejemplo de tu rubro:</p>
+        <p id="rubros-titulo">{p.elegir}</p>
         <div>
           {rubros.map((rubro, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"}>{rubro.nombre}</button>)}
         </div>
       </div>
 
-      <div class="escena" role="img" aria-label="Ejemplo: a las 23:07 entra una consulta, se responde sola, queda anotada en la planilla y a las 8:00 llega un resumen.">
+      <div class="escena" role="img" aria-label={p.escena}>
         <div class="tapa" aria-hidden="true">
           <p class="reloj"><span class="hora noche">23:07</span><span class="hora manana">08:00</span></p>
-          <p class="etiqueta">Ejemplo</p>
+          <p class="etiqueta">{p.ejemplo}</p>
         </div>
 
         <div class="cuerpo" aria-hidden="true">
@@ -111,11 +55,11 @@ const pasos = [
           </div>
 
           <div class="planilla">
-            <p class="planilla-titulo"><span class="planilla-nombre">{inicial.planilla}</span> <span class="dias"><span class="dia-manana">de mañana</span><span class="dia-hoy">de hoy</span></span></p>
+            <p class="planilla-titulo"><span class="planilla-nombre">{inicial.planilla}</span> <span class="dias"><span class="dia-manana">{p.deManana}</span><span class="dia-hoy">{p.deHoy}</span></span></p>
             <ul>
               {
                 inicial.filas.map(([clave, valor], i) => (
-                  <li class:list={{ libre: valor === "Libre" }}>
+                  <li class:list={{ libre: valor === p.libre }}>
                     <b>{clave}</b>
                     <span class:list={{ ficha: i === 1 }}>{valor}</span>
                   </li>
@@ -124,10 +68,10 @@ const pasos = [
             </ul>
           </div>
 
-          <p class="cerrado">Cerrado. Abre a las 8:00.</p>
+          <p class="cerrado">{p.cerrado}</p>
 
           <div class="aviso">
-            <p class="aviso-titulo">Buen día</p>
+            <p class="aviso-titulo">{p.buenDia}</p>
             <p class="resumen">{inicial.resumen}</p>
           </div>
         </div>
@@ -826,7 +770,7 @@ const pasos = [
       poner(".paso:nth-child(2) h2", rubro.anotado);
       portada.querySelectorAll(".planilla li").forEach((fila, i) => {
         const [clave, valor] = rubro.filas[i];
-        fila.classList.toggle("libre", valor === "Libre");
+        fila.classList.toggle("libre", valor === portada.dataset.libre);
         fila.querySelector("b")!.textContent = clave;
         fila.querySelector("span")!.textContent = valor;
       });

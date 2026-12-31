@@ -1,19 +1,16 @@
 ---
-const escenas = [
-  "Te preguntaron un precio a la noche. Lo viste a la mañana y ya le habían comprado a otro.",
-  "Un paciente faltó. Nadie le había recordado el turno.",
-  "Mandaste un presupuesto y quedó ahí. Nadie volvió a escribirle a ese cliente.",
-  "Cerraste el local y te quedaste pasando pedidos del WhatsApp a la planilla.",
-];
+import { textos } from "../i18n";
+
+const { t } = textos(Astro.currentLocale);
 ---
 
 <section class="seccion problema" aria-labelledby="problema">
   <div class="contenedor">
-    <h2 id="problema" data-ver>¿Cuál de estas te pasó esta semana?</h2>
+    <h2 id="problema" data-ver>{t.problema.titulo}</h2>
     <ul>
-      {escenas.map((escena) => <li>{escena}</li>)}
+      {t.problema.escenas.map((escena) => <li>{escena}</li>)}
     </ul>
-    <p class="remate" data-ver>Son tareas simples. El problema es que son muchas y las hacés siempre vos.</p>
+    <p class="remate" data-ver>{t.problema.remate}</p>
   </div>
 </section>
 
