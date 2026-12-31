@@ -32,9 +32,11 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Cámaras, sensores y domótica no se mencionan: no son un servicio disponible.
 - La oferta de los tres primeros negocios se maneja con `LUGARES_LIBRES` en `src/config.ts`. En 0, el cierre cambia solo a la versión sin oferta.
 - Colores y tipografía: los mismos de los videos de Ian (paleta Arena, Montserrat), como variables en `src/styles/global.css`. El terracota va solo en los botones (incluido el flotante de WhatsApp), en la barra del título (que se usa una vez) y en el ojo del logo. Los brillos y los detalles animados van en dorado o en salvia.
+- Ningún color se escribe a mano en los componentes: todos salen de las variables de `global.css`, con `color-mix` para las transparencias. Las sombras usan `--sombra` (nunca negro puro), los brillos `--luz` y los degradados que se apagan usan `--degrade-suave` como máscara.
 - Animaciones: la página tiene que entenderse completa sin JavaScript y con movimiento reducido.
   - Lo que entra al bajar se marca con `data-ver` (y `--orden` para escalonar). El código que lo activa está al final de `Layout.astro`.
   - `animation-timeline` se escribe siempre con las variables `--al-pasar` o `--al-bajar` de `global.css`. Escrito directo, el build lo mete dentro de `animation` y el navegador descarta la regla entera (verificado el 31/12/2026: pasaba en el sitio publicado).
+  - Sin rebote: las entradas usan la curva `--salida`. Los latidos (botón flotante, botón del cierre, punto del recorrido) corren tres veces y paran; solo queda latiendo el punto de los lugares libres.
   - Cada `@keyframes` lleva adelante el nombre de su componente (`portada-`, `tarea-`…): Astro no los aísla y dos con el mismo nombre se pisan.
 - El botón flotante y el del encabezado aparecen cuando `<html>` tiene la clase `sigue`, que pone `Flotante.astro`.
 - El número de WhatsApp, las redes de Ian y los textos del sitio para buscadores: `src/config.ts`.
@@ -45,6 +47,14 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Si una tarea toca más de un archivo, presentar un plan y esperar aprobación antes de editar.
 - Explicar cada comando que Ian tenga que correr; no asumir que lo conoce.
 - Documentación de Astro: https://docs.astro.build. Consultarla antes de tocar rutas, componentes o estilos.
+
+## Revisión de diseño (skills instaladas solo en la compu de Ian)
+- Impeccable y Anatomy están en `.claude/skills/`, que no va al repo. Se instalaron el 31/12/2026, solo para este proyecto y sin hooks.
+- Antes de publicar un cambio visual se puede pasar el detector de Impeccable sobre la página armada, en computadora y en celular. Siempre con la telemetría apagada:
+  `DO_NOT_TRACK=1 npx impeccable detect http://localhost:4329/itargalo-landing/` y lo mismo con `--viewport 390x844`.
+- `.impeccable/config.json` (sí va al repo) apaga la telemetría e ignora la regla `cream-palette`: el fondo arena es la identidad de Ian, no un descuido.
+- El detector marca la cinta de tareas (`marquee`). Sigue en la página a la espera de que Ian decida si se queda.
+- Impeccable tiene un plan Pro pago que no se usa. No correr `impeccable login`.
 
 ## Lecciones aprendidas
 Cuando Ian corrija un error, agregar la regla acá, en una línea y con fecha.
