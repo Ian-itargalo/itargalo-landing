@@ -195,7 +195,9 @@ const pasos = [
   .inicio::before {
     inset: -4rem -1.25rem auto;
     height: 24rem;
-    background: radial-gradient(70% 60% at 85% 20%, rgb(227 183 120 / 0.16), transparent 70%);
+    background: color-mix(in srgb, var(--dorado) 16%, transparent);
+    -webkit-mask-image: radial-gradient(70% 60% at 85% 20%, var(--degrade-suave));
+    mask-image: radial-gradient(70% 60% at 85% 20%, var(--degrade-suave));
   }
 
   .nota {
@@ -280,9 +282,9 @@ const pasos = [
     border-radius: var(--radio-tarjeta);
     background: var(--carbon-alto);
     box-shadow:
-      inset 0 0 0 1px rgb(232 220 196 / 0.09),
-      inset 0 1px 0 rgb(232 220 196 / 0.14),
-      0 2.5rem 4rem -2.5rem rgb(0 0 0 / 0.8);
+      inset 0 0 0 1px color-mix(in srgb, var(--arena) 9%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--arena) 14%, transparent),
+      0 2.5rem 4rem -2.5rem color-mix(in srgb, var(--sombra) 85%, transparent);
   }
 
   .tapa {
@@ -341,7 +343,7 @@ const pasos = [
 
   .entra-msj {
     border-bottom-left-radius: 4px;
-    background: #3a342d;
+    background: var(--carbon-medio);
     transform-origin: left bottom;
   }
 
@@ -464,15 +466,17 @@ const pasos = [
       inset: -4rem -2rem;
     }
 
-    /* Los degradados terminan antes del borde de su caja, para que no se vea el corte. */
+    /* Cada resplandor es un color parejo recortado con una máscara suave, que termina antes del borde de su caja. */
     .fija::before {
-      background:
-        radial-gradient(42% 34% at 70% 24%, rgb(227 183 120 / 0.22), transparent 70%),
-        radial-gradient(38% 28% at 28% 80%, rgb(143 154 94 / 0.14), transparent 70%);
+      background: color-mix(in srgb, var(--dorado) 24%, transparent);
+      -webkit-mask-image: radial-gradient(30% 26% at 68% 26%, var(--degrade-suave));
+      mask-image: radial-gradient(30% 26% at 68% 26%, var(--degrade-suave));
     }
 
     .fija::after {
-      background: radial-gradient(46% 40% at 62% 30%, rgb(227 183 120 / 0.75), transparent 70%);
+      background: color-mix(in srgb, var(--dorado) 80%, transparent);
+      -webkit-mask-image: radial-gradient(36% 30% at 62% 30%, var(--degrade-suave));
+      mask-image: radial-gradient(36% 30% at 62% 30%, var(--degrade-suave));
       opacity: 0;
     }
 
@@ -536,7 +540,7 @@ const pasos = [
   }
 
   :global(.anima) .rubros button[aria-pressed="true"] {
-    animation: portada-pulsa 0.4s var(--rebote);
+    animation: portada-pulsa 0.4s var(--salida);
   }
 
   :global(.anima) .inicio::before,
@@ -676,18 +680,19 @@ const pasos = [
   :global(.anima) .amanece .escena {
     background: var(--arena);
     box-shadow:
-      inset 0 0 0 1px rgb(26 23 20 / 0.06),
-      inset 0 1px 0 rgb(255 255 255 / 0.5),
-      0 2.5rem 4rem -2.5rem rgb(107 100 92 / 0.55);
+      inset 0 0 0 1px color-mix(in srgb, var(--carbon) 6%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--luz) 50%, transparent),
+      0 2.5rem 4rem -2.5rem color-mix(in srgb, var(--gris-calido) 55%, transparent);
   }
 
-  :global(.anima) .amanece .paso p,
-  :global(.anima) .amanece .etiqueta {
+  :global(.anima) .amanece .paso p {
     color: var(--gris-calido);
   }
 
+  /* Sobre arena, el gris cálido no llega al contraste mínimo en texto chico: la etiqueta va en carbón. */
   :global(.anima) .amanece .etiqueta {
     border-color: var(--arena-apagado);
+    color: var(--carbon);
   }
 
   /* Computadoras de pantalla baja: todo más compacto para que la escena entre entera. */

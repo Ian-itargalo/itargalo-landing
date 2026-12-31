@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# skills y agentes de terceros instalados en local (Impeccable, Anatomy): no van al repo
+.claude/skills/
+.claude/agents/
+.impeccable/config.local.json
+.impeccable/critique/
+.impeccable/questions/

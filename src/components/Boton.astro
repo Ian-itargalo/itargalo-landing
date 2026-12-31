@@ -70,13 +70,13 @@ const { texto = "Escribime por WhatsApp", chico = false, id } = Astro.props;
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+      background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--luz) 30%, transparent) 50%, transparent 65%);
       transform: translateX(-120%);
       pointer-events: none;
     }
 
     .boton:hover {
-      box-shadow: 0 0.875rem 1.5rem -0.75rem rgb(194 106 46 / 0.75);
+      box-shadow: 0 0.875rem 1.5rem -0.75rem color-mix(in srgb, var(--terracota) 75%, transparent);
       transform: translateY(-2px);
     }
 

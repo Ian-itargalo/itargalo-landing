@@ -1,0 +1,10 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "cream-palette"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": []
+  },
+  "telemetry": false
+}

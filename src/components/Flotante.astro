@@ -23,14 +23,14 @@ import Icono from "./Icono.astro";
     line-height: 1.2;
     color: var(--carbon);
     background: var(--terracota);
-    box-shadow: 0 0.75rem 1.75rem -0.5rem rgb(0 0 0 / 0.55);
+    box-shadow: 0 0.75rem 1.75rem -0.5rem color-mix(in srgb, var(--sombra) 50%, transparent);
     text-decoration: none;
     white-space: nowrap;
     transition:
       opacity 0.25s,
       visibility 0.25s,
       background-color 0.2s,
-      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform 0.45s var(--salida);
   }
 
   .circulo {
@@ -72,15 +72,19 @@ import Icono from "./Icono.astro";
     transform: none;
   }
 
-  /* Una onda suave para que se note sin molestar. */
-  :global(.anima) .flotante::after {
+  /* Tres ondas cada vez que aparece, y después queda quieto: se nota sin molestar mientras se lee. */
+  .flotante::after {
     content: "";
     position: absolute;
     z-index: -1;
     inset: 0;
     border-radius: inherit;
     background: var(--terracota);
-    animation: flotante-onda 3.2s ease-out infinite;
+    opacity: 0;
+  }
+
+  :global(.anima.sigue) .flotante::after {
+    animation: flotante-onda 2.6s ease-out 0.5s 3;
   }
 
   @keyframes flotante-onda {

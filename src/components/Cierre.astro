@@ -37,7 +37,7 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
       ) : (
         <>
           <h2 id="cierre" data-ver>¿Qué tarea querés dejar de hacer a mano?</h2>
-          <p class="solo-texto">Contame cómo la hacés hoy y te digo si conviene automatizarla.</p>
+          <p class="solo-texto" data-ver>Contame cómo la hacés hoy y te digo si conviene automatizarla.</p>
           <Boton id="boton-cierre" />
         </>
       )
@@ -71,7 +71,9 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
     inset: -10% -10% auto auto;
     width: min(46rem, 120%);
     aspect-ratio: 1;
-    background: radial-gradient(closest-side, rgb(227 183 120 / 0.15), transparent);
+    background: color-mix(in srgb, var(--dorado) 15%, transparent);
+    -webkit-mask-image: radial-gradient(closest-side, var(--degrade-suave));
+    mask-image: radial-gradient(closest-side, var(--degrade-suave));
     pointer-events: none;
   }
 
@@ -114,6 +116,7 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
   }
 
   .lugares span {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -131,32 +134,48 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
     background: var(--salvia);
   }
 
-  :global(.anima) .lugares .libre span::before {
-    animation: cierre-late 2.2s ease-out infinite;
+  /* El latido es un aro aparte que crece y se apaga: solo mueve transform y opacity. */
+  .lugares .libre span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-radius: 50%;
+    background: var(--salvia);
+    opacity: 0;
   }
 
-  /* El botón del final respira, para que sea lo último que se mira. */
-  :global(.anima) .cierre :global(.boton) {
-    animation: cierre-respira 2.8s ease-out infinite;
+  :global(.anima) .lugares .libre span::after {
+    animation: cierre-late 2.4s ease-out infinite;
+  }
+
+  /* El botón del final respira tres veces cuando llega a la pantalla, y después queda quieto. */
+  :global(.anima) p.visto + :global(.boton) {
+    animation: cierre-respira 2.6s ease-out 0.9s 3;
   }
 
   @keyframes cierre-late {
     0% {
-      box-shadow: 0 0 0 0 rgb(143 154 94 / 0.8);
+      opacity: 0.7;
+      transform: scale(1);
     }
     70%,
     100% {
-      box-shadow: 0 0 0 0.5rem rgb(143 154 94 / 0);
+      opacity: 0;
+      transform: scale(3);
     }
   }
 
   @keyframes cierre-respira {
     0% {
-      box-shadow: 0 0 0 0 rgb(194 106 46 / 0.55);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--terracota) 55%, transparent);
     }
     70%,
     100% {
-      box-shadow: 0 0 0 1.125rem rgb(194 106 46 / 0);
+      box-shadow: 0 0 0 1.125rem transparent;
     }
   }
 
