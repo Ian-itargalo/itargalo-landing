@@ -1,0 +1,16 @@
+---
+// Dibujos de las marcas (WhatsApp y redes), tomados del paquete simple-icons al armar el sitio.
+import { siInstagram, siTiktok, siWhatsapp, siYoutube } from "simple-icons";
+
+const dibujos = { whatsapp: siWhatsapp, instagram: siInstagram, tiktok: siTiktok, youtube: siYoutube };
+
+interface Props {
+  nombre: keyof typeof dibujos;
+  lado?: number;
+}
+const { nombre, lado = 22 } = Astro.props;
+---
+
+<svg width={lado} height={lado} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d={dibujos[nombre].path}></path>
+</svg>

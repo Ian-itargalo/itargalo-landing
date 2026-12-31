@@ -9,11 +9,11 @@ const escenas = [
 
 <section class="seccion problema" aria-labelledby="problema">
   <div class="contenedor">
-    <h2 id="problema">¿Cuál de estas te pasó esta semana?</h2>
+    <h2 id="problema" data-ver>¿Cuál de estas te pasó esta semana?</h2>
     <ul>
       {escenas.map((escena) => <li>{escena}</li>)}
     </ul>
-    <p class="remate">Son tareas simples. El problema es que son muchas y las hacés siempre vos.</p>
+    <p class="remate" data-ver>Son tareas simples. El problema es que son muchas y las hacés siempre vos.</p>
   </div>
 </section>
 
@@ -72,7 +72,7 @@ const escenas = [
     @supports (animation-timeline: view()) {
       li {
         animation: leer linear both;
-        animation-timeline: view();
+        animation-timeline: var(--al-pasar);
         animation-range: cover 10% cover 90%;
       }
     }

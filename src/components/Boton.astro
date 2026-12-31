@@ -1,5 +1,6 @@
 ---
 import { WHATSAPP_URL } from "../config";
+import Icono from "./Icono.astro";
 
 interface Props {
   texto?: string;
@@ -10,20 +11,20 @@ const { texto = "Escribime por WhatsApp", chico = false, id } = Astro.props;
 ---
 
 <a href={WHATSAPP_URL} id={id} target="_blank" rel="noopener" class:list={["boton", { chico }]}>
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"></path>
-  </svg>
-  {texto}
+  <Icono nombre="whatsapp" lado={chico ? 20 : 22} />
+  {texto}{" "}
   <span class="solo-lector">(abre WhatsApp en otra pestaña)</span>
 </a>
 
 <style>
   .boton {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
     min-height: 3.5rem;
+    overflow: hidden;
     padding: 0.875rem 1.5rem;
     border-radius: var(--radio-boton);
     font-weight: 700;
@@ -32,7 +33,12 @@ const { texto = "Escribime por WhatsApp", chico = false, id } = Astro.props;
     background: var(--terracota);
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.2s, transform 0.2s var(--salida);
+    transition: background-color 0.2s, transform 0.25s var(--salida), box-shadow 0.25s;
+  }
+
+  .boton :global(svg) {
+    flex-shrink: 0;
+    transition: transform 0.3s var(--salida);
   }
 
   .boton:hover {
@@ -47,5 +53,44 @@ const { texto = "Escribime por WhatsApp", chico = false, id } = Astro.props;
     min-height: 2.75rem;
     padding: 0.5rem 1rem;
     font-size: 1rem;
+  }
+
+  /* En los celulares más angostos se ajusta para entrar en una línea. */
+  @media (max-width: 21.99rem) {
+    .boton:not(.chico) {
+      gap: 0.5rem;
+      padding-inline: 1rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Con el mouse encima: se levanta, el dibujo se inclina y le pasa un brillo. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .boton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .boton:hover {
+      box-shadow: 0 0.875rem 1.5rem -0.75rem rgb(194 106 46 / 0.75);
+      transform: translateY(-2px);
+    }
+
+    .boton:hover::after {
+      transform: translateX(120%);
+      transition: transform 0.75s var(--salida);
+    }
+
+    .boton:hover :global(svg) {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    .boton:active {
+      transform: translateY(0) scale(0.98);
+    }
   }
 </style>

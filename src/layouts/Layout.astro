@@ -33,12 +33,35 @@ const imagen = new URL(`${base}/compartir.png`, Astro.site).href;
     <meta property="og:image:alt" content="itargalo. Dejá de hacer a mano lo que se puede hacer solo." />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      // Sin JavaScript o con movimiento reducido, la demostración se muestra completa y quieta.
+      // "js": hay JavaScript. "anima": además se permite el movimiento.
+      // Sin JavaScript o con movimiento reducido, la página se muestra completa y quieta.
+      document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");
     </script>
   </head>
   <body>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
     <slot />
+    <script is:inline>
+      // Entradas al bajar: cada parte marcada con data-ver aparece cuando llega a la pantalla.
+      // "con-entradas" se pone recién acá: si este código no corre, nada queda escondido.
+      (() => {
+        const raiz = document.documentElement;
+        const partes = document.querySelectorAll("[data-ver]");
+        if (!raiz.classList.contains("anima") || !("IntersectionObserver" in window)) return;
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            for (const entrada of entradas) {
+              if (!entrada.isIntersecting) continue;
+              entrada.target.classList.add("visto");
+              observador.unobserve(entrada.target);
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+        );
+        raiz.classList.add("con-entradas");
+        partes.forEach((parte) => observador.observe(parte));
+      })();
+    </script>
   </body>
 </html>

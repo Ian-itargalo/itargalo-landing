@@ -4,60 +4,72 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
 
 <section class="seccion tareas" aria-labelledby="tareas">
   <div class="contenedor">
-    <h2 id="tareas">Tres tareas que puedo sacarte de encima</h2>
+    <h2 id="tareas" data-ver>Tres tareas que puedo sacarte de encima</h2>
 
     <article class="tarea">
-      <div>
+      <div data-ver>
         <h3>Contestar consultas</h3>
         <p>
           Tu WhatsApp responde precios, horarios y preguntas de siempre, también cuando cerraste. Lo que necesita una
           persona te lo pasa a vos.
         </p>
       </div>
-      <div class="muestra entra" aria-hidden="true">
+      <div class="muestra" data-ver aria-hidden="true">
         <ul class="consultas">
-          {consultas.map((consulta) => <li><span>{consulta}</span><b class="listo">Respondida</b></li>)}
-          <li><span>Quiero hablar con alguien</span><b class="tuya">Para vos</b></li>
+          {
+            consultas.map((consulta, i) => (
+              <li style={`--f:${i}`}>
+                <span>{consulta}</span>
+                <b class="listo">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8.5l3.2 3.2L13 5" />
+                  </svg>
+                  Respondida
+                </b>
+              </li>
+            ))
+          }
+          <li style={`--f:${consultas.length}`}><span>Quiero hablar con alguien</span><b class="tuya">Para vos</b></li>
         </ul>
       </div>
     </article>
 
     <article class="tarea">
-      <div>
+      <div data-ver>
         <h3>Recordar y hacer seguimiento</h3>
         <p>
           El aviso del turno sale solo. Si un presupuesto quedó sin respuesta, el sistema le vuelve a escribir al
           cliente.
         </p>
       </div>
-      <div class="muestra entra" aria-hidden="true">
+      <div class="muestra" data-ver aria-hidden="true">
         <ol class="recorrido">
-          <li><b>Lunes</b><span>Mandás el presupuesto</span></li>
-          <li><b>Jueves</b><span>El cliente no contestó</span></li>
-          <li class="solo"><b>Jueves</b><span>Le llega un mensaje para retomarlo</span></li>
+          <li style="--f:0"><b>Lunes</b><span>Mandás el presupuesto</span></li>
+          <li style="--f:1"><b>Jueves</b><span>El cliente no contestó</span></li>
+          <li style="--f:2" class="solo"><b>Jueves</b><span>Le llega un mensaje para retomarlo</span></li>
         </ol>
       </div>
     </article>
 
     <article class="tarea">
-      <div>
+      <div data-ver>
         <h3>Pasar datos y armar resúmenes</h3>
         <p>Los pedidos llegan ordenados a tu planilla y al final del día recibís un resumen.</p>
       </div>
-      <div class="muestra entra" aria-hidden="true">
+      <div class="muestra" data-ver aria-hidden="true">
         <p class="pedido">Hola, te pido 2 docenas de facturas para el sábado. Soy Nora.</p>
         <svg class="flecha" width="24" height="36" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path pathLength="1" d="M12 2v30M4 24l8 8 8-8"></path>
         </svg>
         <dl class="celdas">
-          <div><dt>Cliente</dt><dd>Nora</dd></div>
-          <div><dt>Pedido</dt><dd>2 doc. facturas</dd></div>
-          <div><dt>Día</dt><dd>Sábado</dd></div>
+          <div style="--f:0"><dt>Cliente</dt><dd>Nora</dd></div>
+          <div style="--f:1"><dt>Pedido</dt><dd>2 doc. facturas</dd></div>
+          <div style="--f:2"><dt>Día</dt><dd>Sábado</dd></div>
         </dl>
       </div>
     </article>
 
-    <p class="otra">¿La tuya no está acá? Contámela igual.</p>
+    <p class="otra" data-ver>¿La tuya no está acá? Contámela igual.</p>
   </div>
 </section>
 
@@ -84,11 +96,15 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
   }
 
   .muestra {
+    position: relative;
+    overflow: hidden;
     padding: 1.25rem;
     border-radius: var(--radio-tarjeta);
     font-size: 1rem;
     line-height: 1.4;
     background: var(--arena);
+    box-shadow: inset 0 0 0 1px rgb(26 23 20 / 0.05);
+    transition: transform 0.4s var(--salida), box-shadow 0.4s var(--salida);
   }
 
   .consultas {
@@ -108,10 +124,17 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
   }
 
   .consultas b {
+    display: inline-flex;
     flex-shrink: 0;
+    align-items: center;
+    gap: 0.3rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--gris-calido);
+  }
+
+  .consultas .listo svg {
+    color: var(--salvia);
   }
 
   .consultas .tuya {
@@ -155,6 +178,7 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
     left: calc(0.45rem - 1px);
     width: 2px;
     background: var(--carbon);
+    transform-origin: top;
   }
 
   .recorrido b {
@@ -176,6 +200,7 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
     padding: 0.75rem 1rem;
     border-radius: 16px 16px 16px 4px;
     background: var(--arena-claro);
+    transform-origin: left bottom;
   }
 
   .flecha {
@@ -233,41 +258,157 @@ const consultas = ["¿Cuánto sale?", "¿Hasta qué hora están?", "¿Dónde que
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .flecha path {
-        stroke-dasharray: 1;
-        animation: trazar linear both;
-        animation-timeline: view();
-        animation-range: entry 100% cover 45%;
-      }
+  /* Con el mouse: la tarjeta se levanta y una luz sigue al puntero (--mx y --my los pone el código de abajo). */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .muestra::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.5), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
 
-      .celdas div {
-        animation: llenar linear both;
-        animation-timeline: view();
-        animation-range: entry 100% cover 40%;
-      }
+    .muestra > * {
+      position: relative;
+      z-index: 1;
+    }
 
-      .celdas div:nth-child(2) {
-        animation-range: entry 100% cover 46%;
-      }
+    .muestra:hover {
+      box-shadow:
+        inset 0 0 0 1px rgb(26 23 20 / 0.05),
+        0 2rem 3rem -2rem rgb(107 100 92 / 0.6);
+      transform: translateY(-4px);
+    }
 
-      .celdas div:nth-child(3) {
-        animation-range: entry 100% cover 52%;
-      }
+    .muestra:hover::after {
+      opacity: 1;
     }
   }
 
-  @keyframes trazar {
+  /*
+    Cada ejemplo se arma solo cuando llega a la pantalla: las consultas se van respondiendo,
+    el recorrido se dibuja y el pedido baja a la planilla. --f ordena los pasos de cada uno.
+  */
+  :global(.con-entradas) .muestra:not(.visto) .consultas li,
+  :global(.con-entradas) .muestra:not(.visto) .recorrido li,
+  :global(.con-entradas) .muestra:not(.visto) .pedido,
+  :global(.con-entradas) .muestra:not(.visto) .celdas div {
+    opacity: 0;
+  }
+
+  .muestra.visto .consultas li {
+    animation: tarea-aparece 0.5s var(--salida) backwards;
+    animation-delay: calc(var(--f) * 0.3s + 0.25s);
+  }
+
+  .muestra.visto .consultas b {
+    animation: tarea-salta 0.45s var(--rebote) backwards;
+    animation-delay: calc(var(--f) * 0.3s + 0.6s);
+  }
+
+  .muestra.visto .recorrido li {
+    animation: tarea-asoma 0.5s var(--salida) backwards;
+    animation-delay: calc(var(--f) * 0.55s + 0.25s);
+  }
+
+  .muestra.visto .recorrido li::before {
+    animation: tarea-salta 0.45s var(--rebote) backwards;
+    animation-delay: calc(var(--f) * 0.55s + 0.25s);
+  }
+
+  .muestra.visto .recorrido li::after {
+    animation: tarea-baja 0.5s ease-in-out backwards;
+    animation-delay: calc(var(--f) * 0.55s + 0.45s);
+  }
+
+  .muestra.visto .pedido {
+    animation: tarea-salta 0.5s var(--rebote) 0.25s backwards;
+  }
+
+  .muestra.visto .flecha path {
+    stroke-dasharray: 1;
+    animation: tarea-traza 0.6s ease-in-out 0.7s backwards;
+  }
+
+  .muestra.visto .celdas div {
+    animation: tarea-llena 0.45s var(--salida) backwards;
+    animation-delay: calc(var(--f) * 0.14s + 1.2s);
+  }
+
+  /* El último punto del recorrido queda latiendo: es el mensaje que sale solo. */
+  :global(.anima) .recorrido .solo::before {
+    box-shadow: 0 0 0 0 rgb(227 183 120 / 0.9);
+    animation: tarea-late 2.4s ease-out 2s infinite;
+  }
+
+  :global(.anima) .muestra.visto .recorrido .solo::before {
+    animation:
+      tarea-salta 0.45s var(--rebote) 1.35s backwards,
+      tarea-late 2.4s ease-out 2.4s infinite;
+  }
+
+  @keyframes tarea-aparece {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes tarea-asoma {
+    from {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+    }
+  }
+
+  @keyframes tarea-salta {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes tarea-baja {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes tarea-traza {
     from {
       stroke-dashoffset: 1;
     }
   }
 
-  @keyframes llenar {
+  @keyframes tarea-llena {
     from {
       opacity: 0;
-      transform: translateY(-12px);
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  @keyframes tarea-late {
+    0% {
+      box-shadow: 0 0 0 0 rgb(227 183 120 / 0.9);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.75rem rgb(227 183 120 / 0);
     }
   }
 </style>
+
+<script>
+  // La luz de las tarjetas sigue al puntero.
+  if (matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll<HTMLElement>(".muestra").forEach((tarjeta) =>
+      tarjeta.addEventListener("pointermove", (evento) => {
+        const caja = tarjeta.getBoundingClientRect();
+        tarjeta.style.setProperty("--mx", `${evento.clientX - caja.left}px`);
+        tarjeta.style.setProperty("--my", `${evento.clientY - caja.top}px`);
+      }),
+    );
+  }
+</script>

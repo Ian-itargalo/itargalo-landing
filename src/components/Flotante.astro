@@ -1,0 +1,140 @@
+---
+// El botón de WhatsApp que acompaña mientras se baja por la página.
+// Se esconde cuando el botón grande de la portada está a la vista y en todo el cierre, para no mostrar dos iguales.
+import { WHATSAPP_URL } from "../config";
+import Icono from "./Icono.astro";
+---
+
+<a href={WHATSAPP_URL} target="_blank" rel="noopener" class="flotante">
+  <span class="texto">Escribime <span class="solo-lector">por WhatsApp (abre en otra pestaña)</span></span>
+  <span class="circulo"><Icono nombre="whatsapp" lado={28} /></span>
+</a>
+
+<style>
+  .flotante {
+    position: fixed;
+    z-index: 15;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    border-radius: 99px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--carbon);
+    background: var(--terracota);
+    box-shadow: 0 0.75rem 1.75rem -0.5rem rgb(0 0 0 / 0.55);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s,
+      background-color 0.2s,
+      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .circulo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  /* El texto está siempre para los lectores de pantalla; a la vista se abre al pasar el mouse. */
+  .texto {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 0.4s var(--salida), opacity 0.25s, padding 0.4s var(--salida);
+  }
+
+  .flotante:hover {
+    background: var(--terracota-hover);
+  }
+
+  .flotante:is(:hover, :focus-visible, .saluda) .texto {
+    max-width: 8rem;
+    padding-left: 1.25rem;
+    opacity: 1;
+  }
+
+  /* Con JavaScript, aparece recién cuando los botones grandes dejan de verse. */
+  :global(.js) .flotante {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1rem) scale(0.6);
+  }
+
+  :global(.js.sigue) .flotante {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Una onda suave para que se note sin molestar. */
+  :global(.anima) .flotante::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--terracota);
+    animation: flotante-onda 3.2s ease-out infinite;
+  }
+
+  @keyframes flotante-onda {
+    0%,
+    45% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.55);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .flotante {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flotante,
+    .texto {
+      transition: opacity 0.2s, visibility 0.2s, background-color 0.2s;
+    }
+
+    :global(.js) .flotante {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // "sigue" en <html> avisa que no hay ningún botón grande cerca. Lo usan este botón y el del encabezado.
+  const raiz = document.documentElement;
+  const flotante = document.querySelector(".flotante");
+  const visibles = new Set<Element>();
+  let presentado = false;
+
+  const observador = new IntersectionObserver((entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (isIntersecting) visibles.add(target);
+      else visibles.delete(target);
+    }
+    const sigue = visibles.size === 0;
+    raiz.classList.toggle("sigue", sigue);
+
+    // La primera vez que aparece, muestra su texto unos segundos.
+    if (sigue && !presentado && flotante && raiz.classList.contains("anima")) {
+      presentado = true;
+      setTimeout(() => flotante.classList.add("saluda"), 500);
+      setTimeout(() => flotante.classList.remove("saluda"), 4200);
+    }
+  });
+  document.querySelectorAll("#boton-portada, .cierre, footer").forEach((parte) => observador.observe(parte));
+</script>

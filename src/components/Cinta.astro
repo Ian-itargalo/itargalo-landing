@@ -1,0 +1,65 @@
+---
+// Una cinta que pasa con las tareas que se pueden automatizar. Es un adorno: los lectores de pantalla la saltean.
+const tareas = [
+  "Contestar consultas",
+  "Recordar turnos",
+  "Seguir presupuestos",
+  "Confirmar reservas",
+  "Pasar pedidos a la planilla",
+  "Armar resúmenes",
+];
+---
+
+<div class="cinta" aria-hidden="true">
+  <div class="pista">
+    {[0, 1].map(() => <ul>{tareas.map((tarea) => <li>{tarea}</li>)}</ul>)}
+  </div>
+</div>
+
+<style>
+  .cinta {
+    overflow: hidden;
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--linea-oscura);
+    color: var(--arena-apagado);
+    background: var(--carbon);
+  }
+
+  .pista,
+  ul {
+    display: flex;
+    flex-shrink: 0;
+    width: max-content;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding-left: 1.75rem;
+    font-size: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  li::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--dorado);
+  }
+
+  /* La lista está dos veces: al correr justo la mitad, vuelve a empezar sin que se note el corte. */
+  :global(.anima) .pista {
+    animation: cinta-corre 38s linear infinite;
+  }
+
+  @keyframes cinta-corre {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

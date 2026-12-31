@@ -61,6 +61,9 @@ const rubros = [
 ];
 const inicial = rubros[0];
 
+// El título va palabra por palabra para que cada una pueda entrar con su movimiento.
+const titulo = "Dejá de hacer a mano lo que se puede hacer".split(" ");
+
 const pasos = [
   { titulo: "Te escriben a la noche y la respuesta sale sola.", texto: "Con tus horarios y tus precios. Si hace falta una persona, te lo pasa a vos." },
   { titulo: inicial.anotado, texto: "Nadie lo copia del chat a la planilla." },
@@ -71,7 +74,9 @@ const pasos = [
 <section class="portada" aria-labelledby="titulo" data-rubros={JSON.stringify(rubros)}>
   <div class="contenedor grilla">
     <div class="inicio">
-      <h1 id="titulo">Dejá de hacer a mano lo que se puede hacer <span class="destacada">solo</span></h1>
+      <h1 id="titulo">
+        {titulo.map((palabra, i) => <><span class="palabra" style={`--i:${i}`}><span>{palabra}</span></span>{" "}</>)}<span class="palabra" style={`--i:${titulo.length + 1}`}><span class="destacada">solo</span></span>
+      </h1>
       <p class="bajada">
         Automatizo las tareas que se repiten en tu negocio o en tu consultorio: contestar consultas por WhatsApp,
         recordar turnos y seguir presupuestos. Me contás cuál te saca más tiempo y la dejo funcionando.
@@ -144,6 +149,7 @@ const pasos = [
 
 <style>
   .portada {
+    overflow-x: clip;
     color: var(--arena);
     background: var(--carbon);
   }
@@ -152,9 +158,44 @@ const pasos = [
     padding-block: 1.75rem 3rem;
   }
 
+  /* Cada palabra del título vive en una ventanita: sirve para que entre subiendo desde abajo. */
+  .palabra {
+    display: inline-block;
+    overflow: hidden;
+    margin-block: -0.14em;
+    padding-block: 0.14em;
+    vertical-align: top;
+  }
+
+  .palabra > span {
+    display: inline-block;
+  }
+
   .bajada {
     max-width: 34rem;
     margin-block: 1.25rem 1.75rem;
+  }
+
+  /* Un resplandor cálido detrás del título (celular) y de la escena (computadora). */
+  .inicio,
+  .fija {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .inicio::before,
+  .fija::before,
+  .fija::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .inicio::before {
+    inset: -4rem -1.25rem auto;
+    height: 24rem;
+    background: radial-gradient(70% 60% at 85% 20%, rgb(227 183 120 / 0.16), transparent 70%);
   }
 
   .nota {
@@ -220,12 +261,16 @@ const pasos = [
     background: var(--carbon);
   }
 
+  /* Al cambiar de rubro, el ejemplo se desenfoca y vuelve con los textos nuevos. */
   .cuerpo {
-    transition: opacity 0.15s;
+    transition: opacity 0.4s var(--salida), transform 0.4s var(--salida), filter 0.4s var(--salida);
   }
 
   .cuerpo.cambia {
     opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.5rem) scale(0.985);
+    transition-duration: 0.16s;
   }
 
   /* ---------- La escena ---------- */
@@ -234,6 +279,10 @@ const pasos = [
     padding: 1.25rem;
     border-radius: var(--radio-tarjeta);
     background: var(--carbon-alto);
+    box-shadow:
+      inset 0 0 0 1px rgb(232 220 196 / 0.09),
+      inset 0 1px 0 rgb(232 220 196 / 0.14),
+      0 2.5rem 4rem -2.5rem rgb(0 0 0 / 0.8);
   }
 
   .tapa {
@@ -405,6 +454,28 @@ const pasos = [
       grid-row: 1 / span 2;
     }
 
+    .inicio::before {
+      content: none;
+    }
+
+    /* De noche, el resplandor es tenue; cuando amanece, se enciende. */
+    .fija::before,
+    .fija::after {
+      inset: -4rem -2rem;
+    }
+
+    /* Los degradados terminan antes del borde de su caja, para que no se vea el corte. */
+    .fija::before {
+      background:
+        radial-gradient(42% 34% at 70% 24%, rgb(227 183 120 / 0.22), transparent 70%),
+        radial-gradient(38% 28% at 28% 80%, rgb(143 154 94 / 0.14), transparent 70%);
+    }
+
+    .fija::after {
+      background: radial-gradient(46% 40% at 62% 30%, rgb(227 183 120 / 0.75), transparent 70%);
+      opacity: 0;
+    }
+
     .escena {
       padding: 2rem;
     }
@@ -436,6 +507,80 @@ const pasos = [
     transition: background-color 0.7s, color 0.7s;
   }
 
+  /* La entrada: el título sube palabra por palabra y después llega el resto. */
+  :global(.anima) .palabra > span {
+    animation: portada-sube 0.8s var(--salida) backwards;
+    animation-delay: calc(var(--i) * 45ms + 80ms);
+  }
+
+  :global(.anima) .bajada,
+  :global(.anima) .inicio :global(.boton),
+  :global(.anima) .nota {
+    animation: portada-llega 0.8s var(--salida) backwards;
+  }
+
+  :global(.anima) .bajada {
+    animation-delay: 0.6s;
+  }
+
+  :global(.anima) .inicio :global(.boton) {
+    animation-delay: 0.72s;
+  }
+
+  :global(.anima) .nota {
+    animation-delay: 0.84s;
+  }
+
+  :global(.anima) .fija > * {
+    animation: portada-llega 0.9s var(--salida) 0.5s backwards;
+  }
+
+  :global(.anima) .rubros button[aria-pressed="true"] {
+    animation: portada-pulsa 0.4s var(--rebote);
+  }
+
+  :global(.anima) .inicio::before,
+  :global(.anima) .fija::before,
+  :global(.anima) .fija::after {
+    animation: portada-flota 9s ease-in-out infinite alternate;
+    transition: opacity 0.7s;
+  }
+
+  :global(.anima) .amanece .inicio::before,
+  :global(.anima) .amanece .fija::before {
+    opacity: 0;
+  }
+
+  :global(.anima) .amanece .fija::after {
+    opacity: 1;
+  }
+
+  @keyframes portada-sube {
+    from {
+      transform: translateY(115%);
+    }
+  }
+
+  @keyframes portada-llega {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes portada-pulsa {
+    from {
+      transform: scale(0.9);
+    }
+  }
+
+  /* El resplandor se achica y vuelve: nunca crece, así no empuja el ancho de la página. */
+  @keyframes portada-flota {
+    to {
+      transform: translate(-1%, 2%) scale(0.9);
+    }
+  }
+
   :global(.anima) .fija {
     position: sticky;
     z-index: 10;
@@ -452,7 +597,7 @@ const pasos = [
 
   :global(.anima) .escena {
     height: clamp(20.5rem, 52svh, 26rem);
-    transition: background-color 0.7s, color 0.7s;
+    transition: background-color 0.7s, color 0.7s, box-shadow 0.7s;
   }
 
   :global(.anima) .cuerpo {
@@ -530,6 +675,10 @@ const pasos = [
 
   :global(.anima) .amanece .escena {
     background: var(--arena);
+    box-shadow:
+      inset 0 0 0 1px rgb(26 23 20 / 0.06),
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      0 2.5rem 4rem -2.5rem rgb(107 100 92 / 0.55);
   }
 
   :global(.anima) .amanece .paso p,
@@ -684,7 +833,7 @@ const pasos = [
         setTimeout(() => {
           mostrar(indice);
           cuerpo?.classList.remove("cambia");
-        }, 150);
+        }, 170);
       }),
     );
     selector.hidden = false;

@@ -30,11 +30,11 @@ const dudas = [
 
 <section class="seccion dudas" aria-labelledby="dudas">
   <div class="contenedor">
-    <h2 id="dudas">Lo que yo preguntaría antes de contratarme</h2>
+    <h2 id="dudas" data-ver>Lo que yo preguntaría antes de contratarme</h2>
     <div class="lista">
       {
         dudas.map(({ duda, respuesta }, indice) => (
-          <details open={indice === 0}>
+          <details open={indice === 0} data-ver style={`--orden:${indice}`}>
             <summary>
               <h3>{duda}</h3>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
@@ -82,8 +82,29 @@ const dudas = [
     display: none;
   }
 
+  /* El signo va en un círculo: se llena al pasar el mouse y cuando la duda está abierta. */
   summary svg {
     flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    border: 1px solid var(--linea-clara);
+    border-radius: 50%;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  details[open] summary svg {
+    border-color: var(--carbon);
+    color: var(--arena-claro);
+    background: var(--carbon);
+  }
+
+  @media (hover: hover) {
+    summary:hover svg {
+      border-color: var(--carbon);
+      color: var(--arena-claro);
+      background: var(--carbon);
+    }
   }
 
   details[open] summary svg {
@@ -96,7 +117,7 @@ const dudas = [
 
   @media (prefers-reduced-motion: no-preference) {
     summary svg {
-      transition: transform 0.25s var(--salida);
+      transition: transform 0.35s var(--rebote), color 0.2s, background-color 0.2s, border-color 0.2s;
     }
 
     details::details-content {

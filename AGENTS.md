@@ -1,6 +1,6 @@
 ## Proyecto
 Landing de itargalo: automatización de tareas y procesos para negocios y profesionales. Única acción buscada: que escriban por WhatsApp.
-Stack: Astro 7 (sitio estático), CSS propio sin framework, TypeScript y GSAP (solo para la demostración de la portada). Fuente Montserrat servida desde el propio sitio.
+Stack: Astro 7 (sitio estático), CSS propio sin framework, TypeScript y GSAP (solo para la demostración de la portada). Fuente Montserrat servida desde el propio sitio. Los dibujos de WhatsApp y de las redes salen del paquete simple-icons al armar el sitio (`src/components/Icono.astro`).
 Se publica en GitHub Pages con el workflow `.github/workflows/deploy.yml`, que corre con cada push a `main`: https://ian-itargalo.github.io/itargalo-landing/
 
 ## Comandos
@@ -31,9 +31,13 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Sin testimonios, cifras ni precios inventados.
 - Cámaras, sensores y domótica no se mencionan: no son un servicio disponible.
 - La oferta de los tres primeros negocios se maneja con `LUGARES_LIBRES` en `src/config.ts`. En 0, el cierre cambia solo a la versión sin oferta.
-- Colores y tipografía: los mismos de los videos de Ian (paleta Arena, Montserrat), como variables en `src/styles/global.css`. El terracota va solo en los botones, en la barra del título (que se usa una vez) y en el ojo del logo.
+- Colores y tipografía: los mismos de los videos de Ian (paleta Arena, Montserrat), como variables en `src/styles/global.css`. El terracota va solo en los botones (incluido el flotante de WhatsApp), en la barra del título (que se usa una vez) y en el ojo del logo. Los brillos y los detalles animados van en dorado o en salvia.
 - Animaciones: la página tiene que entenderse completa sin JavaScript y con movimiento reducido.
-- El número de WhatsApp y los textos del sitio para buscadores: `src/config.ts`.
+  - Lo que entra al bajar se marca con `data-ver` (y `--orden` para escalonar). El código que lo activa está al final de `Layout.astro`.
+  - `animation-timeline` se escribe siempre con las variables `--al-pasar` o `--al-bajar` de `global.css`. Escrito directo, el build lo mete dentro de `animation` y el navegador descarta la regla entera (verificado el 31/12/2026: pasaba en el sitio publicado).
+  - Cada `@keyframes` lleva adelante el nombre de su componente (`portada-`, `tarea-`…): Astro no los aísla y dos con el mismo nombre se pisan.
+- El botón flotante y el del encabezado aparecen cuando `<html>` tiene la clase `sigue`, que pone `Flotante.astro`.
+- El número de WhatsApp, las redes de Ian y los textos del sitio para buscadores: `src/config.ts`.
 - Logo: `src/assets/logo.png` (logotipo con el ojo, fondo transparente, solo para fondos oscuros). El isotipo va en `public/favicon.png` y `public/apple-touch-icon.png`. No redibujarlo ni escribir "itargalo" con otra fuente como logo.
 - El sitio vive en una subcarpeta (`base` en `astro.config.mjs`): los enlaces internos y los archivos de `public/` se arman con `import.meta.env.BASE_URL`.
 

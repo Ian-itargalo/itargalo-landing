@@ -14,11 +14,11 @@ const pasos = [
 
 <section class="seccion proceso" aria-labelledby="proceso">
   <div class="contenedor">
-    <h2 id="proceso">Empezamos por una sola tarea</h2>
+    <h2 id="proceso" data-ver>Empezamos por una sola tarea</h2>
     <ol>
       {
         pasos.map((paso, indice) => (
-          <li>
+          <li data-ver style={`--orden:${indice * 2}`}>
             <span class="numero" aria-hidden="true">{indice + 1}</span>
             <h3>{paso.nombre}</h3>
             <p>{paso.texto}</p>
@@ -26,7 +26,7 @@ const pasos = [
         ))
       }
     </ol>
-    <p class="despues">Cuando esa anda, vemos si vale la pena sumar otra.</p>
+    <p class="despues" data-ver>Cuando esa anda, vemos si vale la pena sumar otra.</p>
   </div>
 </section>
 
@@ -41,10 +41,35 @@ const pasos = [
     margin-block: 2.5rem;
   }
 
+  /* Cada paso lleva una línea arriba, que se dibuja cuando el paso aparece. */
   li {
+    position: relative;
     display: grid;
     grid-template-columns: 3.5rem 1fr;
     align-items: baseline;
+    padding-top: 1.75rem;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--carbon);
+    transform-origin: left;
+  }
+
+  :global(.con-entradas) li.visto::before {
+    animation: proceso-traza 1s var(--salida) backwards;
+    animation-delay: calc(var(--orden, 0) * 90ms + 0.15s);
+  }
+
+  @keyframes proceso-traza {
+    from {
+      transform: scaleX(0);
+    }
   }
 
   .numero {
@@ -72,6 +97,7 @@ const pasos = [
 
     li {
       display: block;
+      padding-top: 2.25rem;
     }
 
     .numero {

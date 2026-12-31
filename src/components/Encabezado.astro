@@ -40,7 +40,7 @@ const enlaces = [
         </summary>
         <nav aria-label="Secciones">
           <ul>
-            {enlaces.map(({ texto, destino }) => <li><a href={destino}>{texto}</a></li>)}
+            {enlaces.map(({ texto, destino }, i) => <li style={`--i:${i}`}><a href={destino}>{texto}</a></li>)}
           </ul>
         </nav>
       </details>
@@ -81,15 +81,23 @@ const enlaces = [
     gap: 0.5rem;
   }
 
-  /* El botón de arriba aparece cuando los botones grandes no se ven. */
+  /* El botón de arriba va solo en la computadora (en el celular está el flotante)
+     y aparece cuando los botones grandes no se ven. */
   .accion {
+    display: none;
     transition: opacity 0.25s, transform 0.25s var(--salida), visibility 0.25s;
   }
 
-  .accion:global(.oculta) {
+  :global(.js) .accion {
     visibility: hidden;
     opacity: 0;
     transform: translateY(-8px);
+  }
+
+  :global(.js.sigue) .accion {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
   }
 
   a {
@@ -114,9 +122,34 @@ const enlaces = [
   }
 
   .menu-ancho a {
+    position: relative;
     display: block;
     padding-block: 0.75rem;
     font-size: 0.9375rem;
+  }
+
+  /* Una línea marca la sección que se está leyendo y el enlace bajo el mouse. */
+  .menu-ancho a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0.5rem;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--dorado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--salida);
+  }
+
+  .menu-ancho a:hover::after,
+  .menu-ancho a[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .menu-ancho a[aria-current] {
+    color: var(--arena-claro);
   }
 
   /* Celular: un botón que los despliega debajo del encabezado. */
@@ -167,20 +200,67 @@ const enlaces = [
     color: var(--arena);
   }
 
-  /* En pantallas muy angostas, el botón de arriba va sin el dibujo para que entre todo. */
-  @media (max-width: 23.99rem) {
-    .accion :global(svg) {
-      display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    .nombre img {
+      transition: transform 0.3s var(--salida);
+    }
+
+    .nombre:hover img {
+      transform: scale(1.04);
+    }
+
+    /* El menú del celular baja y sus enlaces entran de a uno. */
+    .menu-angosto[open] nav {
+      animation: menu-baja 0.3s var(--salida);
+    }
+
+    .menu-angosto[open] li {
+      animation: menu-asoma 0.4s var(--salida) backwards;
+      animation-delay: calc(var(--i) * 50ms + 60ms);
+    }
+
+    /* Una línea fina muestra cuánto se avanzó en la página. */
+    @supports (animation-timeline: scroll()) {
+      .encabezado::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: var(--dorado);
+        transform-origin: left;
+        animation: pagina-avanza linear both;
+        animation-timeline: var(--al-bajar);
+      }
     }
   }
 
-  @media (max-width: 21.99rem) {
-    .nombre img {
-      height: 1.625rem;
+  @keyframes menu-baja {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @keyframes menu-asoma {
+    from {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+    }
+  }
+
+  @keyframes pagina-avanza {
+    from {
+      transform: scaleX(0);
     }
   }
 
   @media (min-width: 60rem) {
+    .accion {
+      display: block;
+    }
+
     .menu-ancho {
       display: block;
     }
@@ -192,16 +272,22 @@ const enlaces = [
 </style>
 
 <script>
-  const accion = document.querySelector(".accion");
-  const visibles = new Set<Element>();
-  const observador = new IntersectionObserver((entradas) => {
-    for (const { target, isIntersecting } of entradas) {
-      if (isIntersecting) visibles.add(target);
-      else visibles.delete(target);
-    }
-    accion?.classList.toggle("oculta", visibles.size > 0);
-  });
-  document.querySelectorAll("#boton-portada, #boton-cierre").forEach((boton) => observador.observe(boton));
+  // En la computadora, el menú marca la sección que cruza el tercio de arriba de la pantalla.
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>(".menu-ancho a")];
+  const espia = new IntersectionObserver(
+    (entradas) => {
+      for (const { target, isIntersecting } of entradas) {
+        const enlace = enlaces.find((uno) => uno.hash === `#${target.getAttribute("aria-labelledby")}`);
+        if (isIntersecting) enlace?.setAttribute("aria-current", "true");
+        else enlace?.removeAttribute("aria-current");
+      }
+    },
+    { rootMargin: "-35% 0px -65% 0px" },
+  );
+  for (const enlace of enlaces) {
+    const seccion = document.querySelector(enlace.hash)?.closest("section");
+    if (seccion) espia.observe(seccion);
+  }
 
   // El menú del celular se cierra al elegir una sección, al tocar afuera o con Escape.
   const menu = document.querySelector<HTMLDetailsElement>(".menu-angosto");

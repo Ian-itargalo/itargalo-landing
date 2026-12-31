@@ -1,0 +1,72 @@
+---
+// Enlaces a las redes de Ian. Con `nombres`, cada dibujo va acompañado del nombre de la red.
+import { REDES } from "../config";
+import Icono from "./Icono.astro";
+
+interface Props {
+  nombres?: boolean;
+}
+const { nombres = false } = Astro.props;
+---
+
+<ul class:list={["redes", { nombres }]}>
+  {
+    REDES.map((red) => (
+      <li>
+        <a href={red.url} target="_blank" rel="noopener me">
+          <Icono nombre={red.icono} lado={20} />
+          <span class:list={{ "solo-lector": !nombres }}>{red.nombre}</span>{" "}
+          <span class="solo-lector">(abre en otra pestaña)</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, transform 0.25s var(--salida);
+  }
+
+  .nombres a {
+    padding-inline: 0.875rem 1rem;
+  }
+
+  a :global(svg) {
+    flex-shrink: 0;
+  }
+
+  /* Al pasar el mouse se invierten los colores, sea el fondo claro u oscuro. */
+  @media (hover: hover) {
+    a:hover {
+      border-color: var(--redes-tinta, var(--carbon));
+      color: var(--redes-fondo, var(--arena-claro));
+      background: var(--redes-tinta, var(--carbon));
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a:hover {
+      transform: translateY(-2px);
+    }
+  }
+</style>

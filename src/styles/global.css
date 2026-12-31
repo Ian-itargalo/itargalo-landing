@@ -1,6 +1,7 @@
 /*
   Identidad de los videos de Ian (paleta Arena, Montserrat).
   El terracota va solo en los botones y en la barra del título principal.
+  Los brillos y los detalles animados van en dorado o en salvia.
 */
 :root {
   --arena: #e8dcc4;
@@ -23,6 +24,12 @@
   --radio-tarjeta: 16px;
   --alto-encabezado: 4rem;
   --salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Las animaciones atadas al scroll usan estas variables en animation-timeline.
+     Escritas directo, el compresor del build las mete dentro de "animation" y el navegador descarta la regla. */
+  --al-pasar: view();
+  --al-bajar: scroll(root);
 }
 
 *,
@@ -109,6 +116,11 @@ h3 {
   background: var(--terracota);
 }
 
+::selection {
+  color: var(--carbon);
+  background: var(--dorado);
+}
+
 :focus-visible {
   outline: 3px solid var(--terracota-hover);
   outline-offset: 3px;
@@ -153,24 +165,29 @@ h3 {
   }
 }
 
-/* Entradas suaves al bajar. Donde el navegador no las conoce, todo se ve quieto y completo. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-
-  @supports (animation-timeline: view()) {
-    .entra {
-      animation: entrar linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
 }
 
-@keyframes entrar {
+/*
+  Entradas al bajar. Cada parte marcada con data-ver sube y aparece una sola vez, cuando llega a la pantalla.
+  --orden las escalona dentro de un mismo grupo. La clase "con-entradas" la pone el código del final de la página:
+  sin JavaScript o con movimiento reducido no existe, y todo se ve quieto y completo.
+*/
+.con-entradas [data-ver]:not(.visto) {
+  opacity: 0;
+}
+
+.con-entradas [data-ver].visto {
+  animation: aparecer 0.8s var(--salida) backwards;
+  animation-delay: calc(var(--orden, 0) * 90ms);
+}
+
+@keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(1.75rem);
   }
 }

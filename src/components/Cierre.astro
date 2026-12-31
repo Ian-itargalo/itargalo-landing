@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import Boton from "./Boton.astro";
+import Cinta from "./Cinta.astro";
+import Redes from "./Redes.astro";
 import logo from "../assets/logo.png";
 import { LUGARES_LIBRES, LUGARES_TOTALES, SITIO } from "../config";
 
@@ -8,31 +10,33 @@ const hayOferta = LUGARES_LIBRES > 0;
 const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_TOTALES - LUGARES_LIBRES);
 ---
 
+<Cinta />
+
 <section class="cierre" aria-labelledby="cierre">
   <div class="contenedor">
     {
       hayOferta ? (
         <>
-          <h2 id="cierre">Busco tres negocios para empezar</h2>
+          <h2 id="cierre" data-ver>Busco tres negocios para empezar</h2>
           <ul class="lugares">
             {lugares.map((libre, i) => (
-              <li class:list={{ libre }}>
+              <li class:list={{ libre }} data-ver style={`--orden:${i * 1.5}`}>
                 <b>{i + 1}</b>
                 <span>{libre ? "Libre" : "Ocupado"}</span>
               </li>
             ))}
           </ul>
-          <p>
+          <p data-ver>
             Estoy armando mis primeros casos. A los tres primeros no les cobro mi trabajo: pagan solo los costos, y los
             saben antes de empezar.
           </p>
-          <p>A cambio pido dos cosas: que me digas con sinceridad cómo te fue y que me dejes mostrarlo, con tu nombre o sin él.</p>
-          <p class="pregunta">¿Qué tarea querés dejar de hacer a mano?</p>
+          <p data-ver>A cambio pido dos cosas: que me digas con sinceridad cómo te fue y que me dejes mostrarlo, con tu nombre o sin él.</p>
+          <p class="pregunta" data-ver>¿Qué tarea querés dejar de hacer a mano?</p>
           <Boton id="boton-cierre" />
         </>
       ) : (
         <>
-          <h2 id="cierre">¿Qué tarea querés dejar de hacer a mano?</h2>
+          <h2 id="cierre" data-ver>¿Qué tarea querés dejar de hacer a mano?</h2>
           <p class="solo-texto">Contame cómo la hacés hoy y te digo si conviene automatizarla.</p>
           <Boton id="boton-cierre" />
         </>
@@ -44,15 +48,41 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
 <footer>
   <div class="contenedor pie">
     <Image src={logo} alt={SITIO.nombre} height={80} />
-    <span>Buenos Aires, Argentina</span>
+    <Redes />
+    <span class="lugar">Buenos Aires, Argentina</span>
   </div>
 </footer>
 
 <style>
   .cierre {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     padding-block: 5rem;
     color: var(--arena);
     background: var(--carbon);
+  }
+
+  /* El mismo resplandor cálido de la portada. */
+  .cierre::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10% -10% auto auto;
+    width: min(46rem, 120%);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgb(227 183 120 / 0.15), transparent);
+    pointer-events: none;
+  }
+
+  :global(.anima) .cierre::before {
+    animation: cierre-flota 10s ease-in-out infinite alternate;
+  }
+
+  @keyframes cierre-flota {
+    to {
+      transform: translate(-6%, 8%) scale(1.12);
+    }
   }
 
   h2 {
@@ -84,8 +114,50 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
   }
 
   .lugares span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 1rem;
     font-weight: 600;
+  }
+
+  /* Un punto verde que late marca los lugares que siguen libres. */
+  .lugares .libre span::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--salvia);
+  }
+
+  :global(.anima) .lugares .libre span::before {
+    animation: cierre-late 2.2s ease-out infinite;
+  }
+
+  /* El botón del final respira, para que sea lo último que se mira. */
+  :global(.anima) .cierre :global(.boton) {
+    animation: cierre-respira 2.8s ease-out infinite;
+  }
+
+  @keyframes cierre-late {
+    0% {
+      box-shadow: 0 0 0 0 rgb(143 154 94 / 0.8);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.5rem rgb(143 154 94 / 0);
+    }
+  }
+
+  @keyframes cierre-respira {
+    0% {
+      box-shadow: 0 0 0 0 rgb(194 106 46 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 1.125rem rgb(194 106 46 / 0);
+    }
   }
 
   .lugares .libre {
@@ -113,7 +185,10 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
   }
 
   footer {
+    --redes-tinta: var(--arena);
+    --redes-fondo: var(--carbon);
     padding-block: 1.75rem;
+    border-top: 1px solid var(--linea-oscura);
     color: var(--arena-apagado);
     background: var(--carbon);
   }
@@ -123,8 +198,12 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.25rem 2rem;
+    gap: 1rem 2rem;
     font-size: 1rem;
+  }
+
+  .lugar {
+    flex-basis: 100%;
   }
 
   .pie img {
@@ -135,6 +214,16 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
   @media (min-width: 60rem) {
     .cierre {
       padding-block: 8rem 6rem;
+    }
+
+    .lugar {
+      flex-basis: auto;
+      order: 1;
+      margin-left: auto;
+    }
+
+    .pie :global(.redes) {
+      order: 2;
     }
   }
 </style>

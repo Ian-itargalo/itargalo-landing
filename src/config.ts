@@ -18,3 +18,10 @@ export const SITIO = {
   descripcion:
     "Automatizo las tareas que se repiten en tu negocio o en tu consultorio: contestar consultas, recordar turnos y seguir presupuestos. Contame cuál te saca más tiempo.",
 };
+
+// Redes de Ian. Se muestran en "Quién soy" y en el pie. Para sacar una, borrar su línea.
+export const REDES = [
+  { nombre: "Instagram", icono: "instagram", url: "https://www.instagram.com/iangattopereyra.ia/" },
+  { nombre: "TikTok", icono: "tiktok", url: "https://www.tiktok.com/@iangattopereyra" },
+  { nombre: "YouTube", icono: "youtube", url: "https://www.youtube.com/@iangattopereyra" },
+] as const;

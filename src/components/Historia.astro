@@ -1,31 +1,38 @@
 ---
 import { Image } from "astro:assets";
 import foto from "../assets/ian.jpg";
+import Redes from "./Redes.astro";
 ---
 
 <section class="seccion" aria-labelledby="historia">
   <div class="contenedor grilla">
-    <Image src={foto} alt="Ian cortando lechuga en la cocina del restaurante." widths={[400, 720, 1080]} sizes="(min-width: 60rem) 26rem, 90vw" class="foto" />
+    <div class="marco" data-ver>
+      <Image src={foto} alt="Ian cortando lechuga en la cocina del restaurante." widths={[400, 720, 1080]} sizes="(min-width: 60rem) 26rem, 90vw" class="foto" />
+    </div>
     <div class="texto">
-      <h2 id="historia">Esto empezó en la cocina de un restaurante en Italia</h2>
-      <p>
+      <h2 id="historia" data-ver>Esto empezó en la cocina de un restaurante en Italia</h2>
+      <p data-ver style="--orden:1">
         Trabajaba de ayudante de cocina. Con la cocina a full, además había que controlar la mercadería y hablar con
         los proveedores para hacer los pedidos.
       </p>
-      <p>
+      <p data-ver style="--orden:2">
         En esa época estaba estudiando inteligencia artificial y pensé: esto se tiene que hacer automático. Nadie puede
         tener la cabeza en tantas cosas a la vez.
       </p>
-      <p>
+      <p data-ver style="--orden:3">
         Seguí estudiando y armé mis propias automatizaciones. Hoy las uso todos los días para organizar mi trabajo y
         producir mis videos.
       </p>
-      <p>
+      <p data-ver style="--orden:4">
         Podía empezar en Europa. Preferí volver a la Argentina, donde conozco las reglas del juego. Hoy armo itargalo
         con mi familia, desde Buenos Aires.
       </p>
-      <p>Ahora busco los primeros tres negocios para hacer lo mismo con sus tareas.</p>
-      <p class="firma">Ian</p>
+      <p data-ver style="--orden:5">Ahora busco los primeros tres negocios para hacer lo mismo con sus tareas.</p>
+      <p class="firma" data-ver style="--orden:6">Ian</p>
+      <div class="videos" data-ver style="--orden:7">
+        <p>Mirá mis videos:</p>
+        <Redes nombres />
+      </div>
     </div>
   </div>
 </section>
@@ -36,12 +43,53 @@ import foto from "../assets/ian.jpg";
     gap: 2rem;
   }
 
+  .marco {
+    overflow: hidden;
+    border-radius: var(--radio-tarjeta);
+  }
+
   .foto {
     width: 100%;
     height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: var(--radio-tarjeta);
+  }
+
+  /* La foto se descubre de abajo hacia arriba mientras se aleja un poco. */
+  :global(.con-entradas) .marco.visto {
+    animation: historia-descubre 1.2s var(--salida) backwards;
+  }
+
+  :global(.con-entradas) .marco.visto .foto {
+    animation: historia-aleja 1.6s var(--salida) backwards;
+  }
+
+  @keyframes historia-descubre {
+    from {
+      clip-path: inset(100% 0 0 0 round var(--radio-tarjeta));
+    }
+    to {
+      clip-path: inset(0 0 0 0 round var(--radio-tarjeta));
+    }
+  }
+
+  @keyframes historia-aleja {
+    from {
+      transform: scale(1.18);
+    }
+  }
+
+  .videos {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--linea-clara);
+  }
+
+  .texto .videos p {
+    margin: 0;
+    font-weight: 700;
   }
 
   .texto p {
