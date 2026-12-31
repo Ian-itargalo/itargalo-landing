@@ -3,14 +3,59 @@
 // a la derecha. En el celular, la escena queda fija arriba y los textos pasan por debajo.
 import Boton from "./Boton.astro";
 
+// Los ejemplos de la demostración, uno por rubro. Son datos inventados y la escena lo dice ("Ejemplo").
+// En cada planilla, la segunda fila es la que entra de noche.
+const rubros = [
+  {
+    nombre: "Consultorio",
+    mensajes: [
+      "Hola, ¿tenés turno para mañana?",
+      "Hola, Caro. Sí, a las 10:30 o a las 16:00. ¿Cuál te sirve?",
+      "10:30",
+      "Listo, te espero mañana a las 10:30.",
+    ],
+    planilla: "Turnos",
+    filas: [["09:00", "Marta"], ["10:30", "Caro"], ["12:00", "Luis"], ["16:00", "Libre"]],
+    resumen: "Anoche entró 1 turno nuevo. No quedó nadie sin respuesta.",
+    anotado: "El turno queda anotado.",
+  },
+  {
+    nombre: "Comercio",
+    mensajes: [
+      "Hola, ¿tienen la campera negra en M?",
+      "Hola, Nico. Sí, queda una en M. ¿Te la reservo hasta mañana?",
+      "Sí, dale",
+      "Listo, te la guardo hasta mañana a las 18.",
+    ],
+    planilla: "Pedidos",
+    filas: [["Envío", "Sofía"], ["Reserva", "Nico"], ["Retira", "Paula"], ["Envío", "Diego"]],
+    resumen: "Anoche entró 1 reserva nueva. No quedó nadie sin respuesta.",
+    anotado: "El pedido queda anotado.",
+  },
+  {
+    nombre: "Taller",
+    mensajes: [
+      "Hola, ¿cuánto sale cambiar las pastillas de freno?",
+      "Hola, Seba. Depende del modelo. ¿Qué auto tenés y de qué año?",
+      "Un Gol 2015",
+      "Gracias. Mañana a primera hora te paso el presupuesto.",
+    ],
+    planilla: "Presupuestos",
+    filas: [["Service", "Laura"], ["Frenos", "Seba"], ["Batería", "Omar"], ["Embrague", "Rita"]],
+    resumen: "Anoche entró 1 consulta nueva. No quedó nadie sin respuesta.",
+    anotado: "La consulta queda anotada.",
+  },
+];
+const inicial = rubros[0];
+
 const pasos = [
   { titulo: "Te escriben a la noche y la respuesta sale sola.", texto: "Con tus horarios y tus precios. Si hace falta una persona, te lo pasa a vos." },
-  { titulo: "El turno queda anotado.", texto: "Nadie lo copia del chat a la planilla." },
+  { titulo: inicial.anotado, texto: "Nadie lo copia del chat a la planilla." },
   { titulo: "Abrís y ya está hecho.", texto: "Te llega un resumen de lo que pasó mientras no estabas." },
 ];
 ---
 
-<section class="portada" aria-labelledby="titulo">
+<section class="portada" aria-labelledby="titulo" data-rubros={JSON.stringify(rubros)}>
   <div class="contenedor grilla">
     <div class="inicio">
       <h1 id="titulo">Dejá de hacer a mano lo que se puede hacer <span class="destacada">solo</span></h1>
@@ -19,11 +64,18 @@ const pasos = [
         recordar turnos y seguir presupuestos. Me contás cuál te saca más tiempo y la dejo funcionando.
       </p>
       <Boton id="boton-portada" />
-      <p class="nota">Te contesto yo, Ian.</p>
+      <p class="nota">Te contesto yo, Ian. La primera charla es gratis.</p>
     </div>
 
     <div class="fija">
-      <div class="escena" role="img" aria-label="Ejemplo: a las 23:07 entra una consulta por un turno, se responde sola, el turno queda anotado en la planilla y a las 8:00 llega un resumen.">
+      <div class="rubros" role="group" aria-labelledby="rubros-titulo" hidden>
+        <p id="rubros-titulo">Mirá el ejemplo de tu rubro:</p>
+        <div>
+          {rubros.map((rubro, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"}>{rubro.nombre}</button>)}
+        </div>
+      </div>
+
+      <div class="escena" role="img" aria-label="Ejemplo: a las 23:07 entra una consulta, se responde sola, queda anotada en la planilla y a las 8:00 llega un resumen.">
         <div class="tapa" aria-hidden="true">
           <p class="reloj"><span class="hora noche">23:07</span><span class="hora manana">08:00</span></p>
           <p class="etiqueta">Ejemplo</p>
@@ -31,30 +83,34 @@ const pasos = [
 
         <div class="cuerpo" aria-hidden="true">
           <div class="chat">
-            <p class="globo entra-msj m1">Hola, ¿tenés turno para mañana?</p>
+            <p class="globo entra-msj m1">{inicial.mensajes[0]}</p>
             <p class="globo sale-msj m2">
               <span class="puntos"><i></i><i></i><i></i></span>
-              <span class="dicho">Hola, Caro. Sí, a las 10:30 o a las 16:00. ¿Cuál te sirve?</span>
+              <span class="dicho">{inicial.mensajes[1]}</span>
             </p>
-            <p class="globo entra-msj m3">10:30</p>
-            <p class="globo sale-msj m4">Listo, te espero mañana a las 10:30.</p>
+            <p class="globo entra-msj m3">{inicial.mensajes[2]}</p>
+            <p class="globo sale-msj m4">{inicial.mensajes[3]}</p>
           </div>
 
           <div class="planilla">
-            <p class="planilla-titulo">Turnos <span class="dias"><span class="dia-manana">de mañana</span><span class="dia-hoy">de hoy</span></span></p>
+            <p class="planilla-titulo"><span class="planilla-nombre">{inicial.planilla}</span> <span class="dias"><span class="dia-manana">de mañana</span><span class="dia-hoy">de hoy</span></span></p>
             <ul>
-              <li><b>09:00</b><span>Marta</span></li>
-              <li class="nuevo"><b>10:30</b><span class="ficha">Caro</span></li>
-              <li><b>12:00</b><span>Luis</span></li>
-              <li class="libre"><b>16:00</b><span>Libre</span></li>
+              {
+                inicial.filas.map(([clave, valor], i) => (
+                  <li class:list={{ libre: valor === "Libre" }}>
+                    <b>{clave}</b>
+                    <span class:list={{ ficha: i === 1 }}>{valor}</span>
+                  </li>
+                ))
+              }
             </ul>
           </div>
 
-          <p class="cerrado">Local cerrado. Abre a las 8:00.</p>
+          <p class="cerrado">Cerrado. Abre a las 8:00.</p>
 
           <div class="aviso">
             <p class="aviso-titulo">Buen día</p>
-            <p>Anoche entró 1 turno nuevo. No quedó nadie sin respuesta.</p>
+            <p class="resumen">{inicial.resumen}</p>
           </div>
         </div>
       </div>
@@ -91,6 +147,71 @@ const pasos = [
   .nota {
     margin-top: 0.875rem;
     color: var(--arena-apagado);
+  }
+
+  /* Alto fijo: en el celular, el selector se esconde debajo del encabezado cuando la escena queda fija. */
+  .portada {
+    --alto-rubros: 6rem;
+  }
+
+  .rubros {
+    height: var(--alto-rubros);
+  }
+
+  .rubros p {
+    margin-bottom: 0.625rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .rubros div {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+  }
+
+  .rubros button {
+    min-height: 2.75rem;
+    flex-shrink: 0;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--linea-oscura);
+    border-radius: 99px;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--arena);
+    background: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .rubros button:hover {
+    border-color: var(--arena-apagado);
+  }
+
+  .rubros button[aria-pressed="true"] {
+    border-color: var(--arena);
+    color: var(--carbon);
+    background: var(--arena);
+  }
+
+  .amanece .rubros button {
+    border-color: var(--arena-apagado);
+    color: var(--carbon);
+  }
+
+  .amanece .rubros button[aria-pressed="true"] {
+    border-color: var(--carbon);
+    color: var(--arena);
+    background: var(--carbon);
+  }
+
+  .cuerpo {
+    transition: opacity 0.15s;
+  }
+
+  .cuerpo.cambia {
+    opacity: 0;
   }
 
   /* ---------- La escena ---------- */
@@ -201,7 +322,7 @@ const pasos = [
 
   .planilla li {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 6em 1fr;
     align-items: center;
     min-height: 2.75rem;
     border-top: 1px solid var(--linea-clara);
@@ -292,6 +413,10 @@ const pasos = [
     padding: 0.25rem 1.25rem 1.25rem;
     background: var(--carbon);
     transition: background-color 0.7s;
+  }
+
+  :global(.anima) .portada:global(.con-rubros) .fija {
+    top: calc(var(--alto-encabezado) - var(--alto-rubros));
   }
 
   :global(.anima) .escena {
@@ -385,6 +510,46 @@ const pasos = [
     border-color: var(--arena-apagado);
   }
 
+  /* Computadoras de pantalla baja: todo más compacto para que la escena entre entera. */
+  @media (min-width: 60rem) and (max-height: 46rem) {
+    h1 {
+      font-size: 2.75rem;
+    }
+
+    .bajada {
+      margin-block: 1rem 1.25rem;
+    }
+
+    .portada {
+      --alto-rubros: 3.75rem;
+    }
+
+    .rubros p {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    :global(.anima) .escena {
+      padding: 1.5rem;
+    }
+
+    :global(.anima) .reloj {
+      font-size: 3.25rem;
+    }
+
+    :global(.anima) .tapa + .cuerpo {
+      height: calc(100% - 4.25rem);
+      font-size: 1rem;
+    }
+
+    :global(.anima) .planilla li {
+      min-height: 2rem;
+    }
+  }
+
   /* Celulares de pantalla baja: la escena entera entra igual. */
   @media (max-width: 59.99rem) and (max-height: 46rem) {
     :global(.anima) .escena {
@@ -439,8 +604,12 @@ const pasos = [
       background: none;
     }
 
+    :global(.anima) .portada:global(.con-rubros) .fija {
+      top: var(--alto-encabezado);
+    }
+
     :global(.anima) .escena {
-      height: min(32rem, 76svh);
+      height: min(32rem, 82svh - var(--alto-rubros) - var(--alto-encabezado));
     }
 
     :global(.anima) .paso {
@@ -457,6 +626,44 @@ const pasos = [
 </style>
 
 <script>
+  // Selector de rubro: cambia los textos del ejemplo sin tocar la animación.
+  const portada = document.querySelector<HTMLElement>(".portada");
+  const selector = portada?.querySelector<HTMLElement>(".rubros");
+  if (portada && selector) {
+    const rubros = JSON.parse(portada.dataset.rubros ?? "[]");
+    const botones = [...selector.querySelectorAll("button")];
+    const cuerpo = portada.querySelector(".cuerpo");
+    const poner = (donde: string, texto: string) => {
+      const elemento = portada.querySelector(donde);
+      if (elemento) elemento.textContent = texto;
+    };
+    const mostrar = (indice: number) => {
+      const rubro = rubros[indice];
+      [".m1", ".dicho", ".m3", ".m4"].forEach((donde, i) => poner(donde, rubro.mensajes[i]));
+      poner(".planilla-nombre", rubro.planilla);
+      poner(".resumen", rubro.resumen);
+      poner(".paso:nth-child(2) h2", rubro.anotado);
+      portada.querySelectorAll(".planilla li").forEach((fila, i) => {
+        const [clave, valor] = rubro.filas[i];
+        fila.classList.toggle("libre", valor === "Libre");
+        fila.querySelector("b")!.textContent = clave;
+        fila.querySelector("span")!.textContent = valor;
+      });
+      botones.forEach((boton, i) => boton.setAttribute("aria-pressed", String(i === indice)));
+    };
+    botones.forEach((boton, indice) =>
+      boton.addEventListener("click", () => {
+        cuerpo?.classList.add("cambia");
+        setTimeout(() => {
+          mostrar(indice);
+          cuerpo?.classList.remove("cambia");
+        }, 150);
+      }),
+    );
+    selector.hidden = false;
+    portada.classList.add("con-rubros");
+  }
+
   // GSAP se carga aparte, después de la página, para no demorar el texto ni el botón.
   if (document.documentElement.classList.contains("anima")) {
     const empezar = () => import("../scripts/demostracion").then(({ iniciar }) => iniciar());
