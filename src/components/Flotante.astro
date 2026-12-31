@@ -5,7 +5,14 @@ import { WHATSAPP_URL } from "../config";
 import Icono from "./Icono.astro";
 ---
 
-<a href={WHATSAPP_URL} target="_blank" rel="noopener" class="flotante">
+<a
+  href={WHATSAPP_URL}
+  target="_blank"
+  rel="noopener"
+  class="flotante"
+  data-goatcounter-click="whatsapp-flotante"
+  data-goatcounter-title="WhatsApp: flotante"
+>
   <span class="texto">Escribime <span class="solo-lector">por WhatsApp (abre en otra pestaña)</span></span>
   <span class="circulo"><Icono nombre="whatsapp" lado={28} /></span>
 </a>

@@ -13,9 +13,10 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        "img-src 'self' data: https://itargalo.goatcounter.com",
         "font-src 'self'",
-        "connect-src 'self'",
+        // El contador de visitas avisa cada visita a esta dirección; es lo único que sale del sitio.
+        "connect-src 'self' https://itargalo.goatcounter.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'none'",

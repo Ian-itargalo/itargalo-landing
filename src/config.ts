@@ -25,3 +25,7 @@ export const REDES = [
   { nombre: "TikTok", icono: "tiktok", url: "https://www.tiktok.com/@iangattopereyra" },
   { nombre: "YouTube", icono: "youtube", url: "https://www.youtube.com/@ian_gattopereyra" },
 ] as const;
+
+// Contador de visitas (GoatCounter). El panel está en https://itargalo.goatcounter.com
+// Si cambia esta dirección, cambiarla también en la política de seguridad de astro.config.mjs.
+export const CONTADOR = "https://itargalo.goatcounter.com/count";

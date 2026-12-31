@@ -40,6 +40,7 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
   - Cada `@keyframes` lleva adelante el nombre de su componente (`portada-`, `tarea-`…): Astro no los aísla y dos con el mismo nombre se pisan.
 - El botón flotante y el del encabezado aparecen cuando `<html>` tiene la clase `sigue`, que pone `Flotante.astro`.
 - El número de WhatsApp, las redes de Ian y los textos del sitio para buscadores: `src/config.ts`.
+- Contador de visitas: GoatCounter, sin cookies. `public/count.js` es el archivo oficial copiado tal cual (no editarlo) y la dirección está en `CONTADOR` de `src/config.ts` y en la política de seguridad de `astro.config.mjs`. Los toques se cuentan con `data-goatcounter-click`: los botones de WhatsApp con el `lugar` de `Boton.astro` (`whatsapp-portada`, `whatsapp-cierre`…) y las redes como `red-instagram`… No cuenta en localhost.
 - Logo: `src/assets/logo.png` (logotipo con el ojo, fondo transparente, solo para fondos oscuros). El isotipo va en `public/favicon.png` y `public/apple-touch-icon.png`. No redibujarlo ni escribir "itargalo" con otra fuente como logo.
 - El sitio vive en una subcarpeta (`base` en `astro.config.mjs`): los enlaces internos y los archivos de `public/` se arman con `import.meta.env.BASE_URL`.
 

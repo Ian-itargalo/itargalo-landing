@@ -32,13 +32,13 @@ const lugares = Array.from({ length: LUGARES_TOTALES }, (_, i) => i >= LUGARES_T
           </p>
           <p data-ver>A cambio pido dos cosas: que me digas con sinceridad cómo te fue y que me dejes mostrarlo, con tu nombre o sin él.</p>
           <p class="pregunta" data-ver>¿Qué tarea querés dejar de hacer a mano?</p>
-          <Boton id="boton-cierre" />
+          <Boton id="boton-cierre" lugar="cierre" />
         </>
       ) : (
         <>
           <h2 id="cierre" data-ver>¿Qué tarea querés dejar de hacer a mano?</h2>
           <p class="solo-texto" data-ver>Contame cómo la hacés hoy y te digo si conviene automatizarla.</p>
-          <Boton id="boton-cierre" />
+          <Boton id="boton-cierre" lugar="cierre" />
         </>
       )
     }

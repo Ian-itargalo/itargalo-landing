@@ -6,11 +6,21 @@ interface Props {
   texto?: string;
   chico?: boolean;
   id?: string;
+  /** Dónde está el botón: con ese nombre se cuenta el toque en el contador. */
+  lugar?: string;
 }
-const { texto = "Escribime por WhatsApp", chico = false, id } = Astro.props;
+const { texto = "Escribime por WhatsApp", chico = false, id, lugar = "pagina" } = Astro.props;
 ---
 
-<a href={WHATSAPP_URL} id={id} target="_blank" rel="noopener" class:list={["boton", { chico }]}>
+<a
+  href={WHATSAPP_URL}
+  id={id}
+  target="_blank"
+  rel="noopener"
+  class:list={["boton", { chico }]}
+  data-goatcounter-click={`whatsapp-${lugar}`}
+  data-goatcounter-title={`WhatsApp: ${lugar}`}
+>
   <Icono nombre="whatsapp" lado={chico ? 20 : 22} />
   {texto}{" "}
   <span class="solo-lector">(abre WhatsApp en otra pestaña)</span>

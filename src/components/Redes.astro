@@ -13,7 +13,13 @@ const { nombres = false } = Astro.props;
   {
     REDES.map((red) => (
       <li>
-        <a href={red.url} target="_blank" rel="noopener me">
+        <a
+          href={red.url}
+          target="_blank"
+          rel="noopener me"
+          data-goatcounter-click={`red-${red.icono}`}
+          data-goatcounter-title={`Red: ${red.nombre}`}
+        >
           <Icono nombre={red.icono} lado={20} />
           <span class:list={{ "solo-lector": !nombres }}>{red.nombre}</span>{" "}
           <span class="solo-lector">(abre en otra pestaña)</span>

@@ -2,7 +2,7 @@
 import "@fontsource-variable/montserrat";
 import fuente from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 import "../styles/global.css";
-import { SITIO } from "../config";
+import { CONTADOR, SITIO } from "../config";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const url = new URL(`${base}/`, Astro.site).href;
@@ -23,7 +23,7 @@ const { titulo = SITIO.titulo, sinIndexar = false } = Astro.props;
     <title>{titulo}</title>
     {sinIndexar && <meta name="robots" content="noindex" />}
     <meta name="description" content={SITIO.descripcion} />
-    <link rel="canonical" href={url} />
+    {!sinIndexar && <link rel="canonical" href={url} />}
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
@@ -50,6 +50,8 @@ const { titulo = SITIO.titulo, sinIndexar = false } = Astro.props;
   <body>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
     <slot />
+    {/* Contador de visitas (GoatCounter): sin cookies y sin datos personales. El archivo se sirve desde este sitio. */}
+    <script is:inline data-goatcounter={CONTADOR} async src={`${base}/count.js`}></script>
     <script>
       // Entradas al bajar: cada parte marcada con data-ver aparece cuando llega a la pantalla.
       // "con-entradas" se pone recién acá: si este código no corre, nada queda escondido.
