@@ -47,4 +47,6 @@ Todo cambio visual se mira en el navegador en tamaño celular (375 px) y escrito
 - Documentación de Astro: https://docs.astro.build. Consultarla antes de tocar rutas, componentes o estilos.
 
 ## Lecciones aprendidas
-Cuando Ian corrija un error, agregar la regla acá, en una línea y con fecha. Empieza vacía.
+Cuando Ian corrija un error, agregar la regla acá, en una línea y con fecha.
+
+- 2026-12-31: las cuentas de redes y cualquier dato de contacto se confirman con Ian antes de escribirlos en el sitio. No alcanza con lo que diga una nota de Obsidian: puede estar vieja (el usuario de YouTube estaba mal).

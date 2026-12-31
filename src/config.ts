@@ -23,5 +23,5 @@ export const SITIO = {
 export const REDES = [
   { nombre: "Instagram", icono: "instagram", url: "https://www.instagram.com/iangattopereyra.ia/" },
   { nombre: "TikTok", icono: "tiktok", url: "https://www.tiktok.com/@iangattopereyra" },
-  { nombre: "YouTube", icono: "youtube", url: "https://www.youtube.com/@iangattopereyra" },
+  { nombre: "YouTube", icono: "youtube", url: "https://www.youtube.com/@ian_gattopereyra" },
 ] as const;
