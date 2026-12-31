@@ -1,7 +1,7 @@
 ## Proyecto
 Landing de itargalo: automatización de tareas y procesos para negocios y profesionales. Única acción buscada: que escriban por WhatsApp.
 Stack: Astro 7 (sitio estático), CSS propio sin framework, TypeScript y GSAP (solo para la demostración de la portada). Fuente Montserrat servida desde el propio sitio.
-Se publica en GitHub Pages con el workflow `.github/workflows/deploy.yml`, que corre con cada push a `main`: https://iangalog.github.io/itargalo-landing/
+Se publica en GitHub Pages con el workflow `.github/workflows/deploy.yml`, que corre con cada push a `main`: https://ian-itargalo.github.io/itargalo-landing/
 
 ## Comandos
 - npm run dev: servidor local en http://localhost:4321/itargalo-landing/. Para agentes: `npx astro dev --background`, y se maneja con `astro dev stop`, `astro dev status` y `astro dev logs`.
